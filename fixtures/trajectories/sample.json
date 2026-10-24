@@ -1,0 +1,48 @@
+{
+  "label": "SAMPLE / SIMULATED — not measured research",
+  "provenance": "Authored inert trajectory examples; never execution evidence or held-out tasks. Map a selected example to an actual sealed run_id when configuring MockAdapter.",
+  "examples": [
+    {"name": "repair", "draft": "{", "revise": "{\"count\":2}"},
+    {"name": "regression", "draft": "{\"count\":2}", "revise": "{\"count\":1}"},
+    {"name": "public_green_semantic_uncertainty", "draft": "{\"count\":1}", "revise": "{\"count\":1}"},
+    {"name": "bounded_malformed_repair", "draft": "not json", "revise": "{\"count\":2}"},
+    {"name": "unusable_first_draft", "draft": "", "revise": "unused"},
+    {
+      "name": "revision_input_budget_termination",
+      "draft": "{\"count\":1}",
+      "revise": "unused",
+      "public_task": {
+        "task_id": "trajectory-budget",
+        "stratum": "nested_updates",
+        "input": {"count": 1},
+        "instructions": "Return the unchanged input object.",
+        "public_constraints": {"type": "object", "properties": {"count": {"type": "integer"}}, "required": ["count"], "additionalProperties": false}
+      },
+      "counter_configuration": {
+        "identity": "sample_revision_envelope_reject_v1",
+        "rules_in_order": [
+          {"when": "text is a serialized request object with stage equal to revise", "return_tokens": 4001},
+          {"when": "otherwise", "return_tokens": "UTF-8 byte length of exact text"}
+        ],
+        "note": "Inert authored callback specification for later injection into run_sample; no callback has been executed. This counter is simulated and establishes no real tokenizer bound."
+      },
+      "expected_per_run": {
+        "conditions": ["B0", "B1"],
+        "state": "model_failed",
+        "termination_code": "input_budget_exceeded",
+        "generated_stages": ["draft"],
+        "reserved_stages": ["draft"],
+        "settled_stages": ["draft"],
+        "draft_text": "{\"count\":1}",
+        "final_text": null,
+        "final_artifact_hash": null,
+        "revise_dispatch_count": 0
+      }
+    }
+  ],
+  "deferred_cases": [
+    "Oversize first draft: inject >4096 UTF-8 bytes and assert no second dispatch; no oversized raw artifact is retained.",
+    "Execute revision_input_budget_termination with its authored counter_configuration after Dirty Mode closes; compare retained rows and ledger attempts against expected_per_run.",
+    "Spy adapter/ledger: inspect independent first drafts, B0 withheld-only feedback, B1 bounded diagnostics, durable attempt joins and final-only scorer handoff after Dirty Mode closes."
+  ]
+}
