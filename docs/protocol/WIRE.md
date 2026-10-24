@@ -1,0 +1,5 @@
+# Provisional source seams
+
+`m9.contracts` owns neutral strict JSON parsing and public wire shapes. Import SAMPLE_LABEL, STRATA, CONDITIONS, FAILURE_PRECEDENCE, strict_json_loads, validate_document, canonical_json, content_hash, artifact_hash, public_task_dict, bounded_local_path as needed. PublicTask disallows extra fields; the runner receives only its public dictionary copy. `artifact_hash` hashes final UTF-8 text (empty sentinel for absent text); schedule/run/verdict joins must compare the same identity. Metadata seal uses content_hash(canonical core) excluding digest/timestamp.
+
+STRATA are nested_updates, conditional_changes, interacting_constraints. Repeats are zero-based 0,1,2. Mode sample/live. Monetary fields are Decimal strings; unknown differs from zero/unpriced. Run states completed/model_failed/not_executed/unscorable/integrity_invalid. Verdict statuses pass/fail/unscorable. Exact package function signatures come from approved DL plans; INT reconciles consumers before integration. No sample tokenizer proves live token bounds.
