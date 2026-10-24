@@ -1,0 +1,79 @@
+{
+  "schema_version": "m9-future-live-profile-v1",
+  "profile_state": "disabled_source_only",
+  "enabled": false,
+  "dispatch_allowed": false,
+  "spend_authorized": false,
+  "keys_requested": false,
+  "authority": {
+    "decision_date": "2026-10-24",
+    "kind": "roy_delegated_candidate_choice",
+    "status": "adopted_choice_not_live_approval"
+  },
+  "candidate": {
+    "provider": "OpenAI",
+    "model_revision": "gpt-4.1-mini-2025-04-14",
+    "temperature": 0,
+    "project_key_scope": "dedicated_openai_project",
+    "credential_state": "not_provisioned_or_requested",
+    "availability_state": "unverified",
+    "access_state": "unverified"
+  },
+  "budget": {
+    "currency": "USD",
+    "overall_cap": "30",
+    "tranches": {
+      "development": "3",
+      "acceptance": "22",
+      "reserve": "5"
+    },
+    "acceptance_bound_rule": "720b+q<=22",
+    "overall_bound_rule": "720b+q<=30",
+    "bound_terms": {
+      "b": "proven_conservative_charge_bound_per_transport_attempt_including_all_billable_dimensions",
+      "q": "approved_common_monetary_charges_for_applicable_envelope"
+    },
+    "reserve_release_requires_decision": true,
+    "spend_authorized": false,
+    "tariff_state": "unverified",
+    "full_bounds_state": "unverified"
+  },
+  "design": {
+    "held_out_tasks": 30,
+    "tasks_per_stratum": 10,
+    "repeats": 3,
+    "conditions": ["B0", "B1"],
+    "policy_runs": 180,
+    "planned_generation_calls": 360,
+    "conservative_transport_attempts": 720
+  },
+  "sunset": {
+    "complete_before": "2027-01-14",
+    "access_and_current_documentation_recheck_required": true,
+    "otherwise": "approve_compatible_immutable_replacement_before_sealing",
+    "silent_replacement_allowed": false,
+    "local_model_substitute_allowed": false
+  },
+  "unresolved_evidence": {
+    "status": "unverified_or_ungranted",
+    "items": [
+      "actual_availability",
+      "actual_current_documentation",
+      "actual_provider_access",
+      "current_tariff_and_all_billable_dimensions",
+      "exact_live_tokenizer_and_eligibility",
+      "explicit_live_start_and_spend_authority",
+      "full_conservative_bounds",
+      "independent_custody_and_exposure",
+      "independent_scorer_and_statistics",
+      "outside_lineage_product_research_acceptance"
+    ]
+  },
+  "activation": {
+    "requires_roy_explicit_live_start": true,
+    "request_keys_before_live_start": false,
+    "transport_implemented": false,
+    "proof_verifier_implemented": false,
+    "provider_code_remains_refusing": true
+  }
+}
