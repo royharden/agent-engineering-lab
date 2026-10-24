@@ -13,4 +13,12 @@ dependencies = ["pydantic>=2.10,<3"]
 m9 = "m9.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/m9"]
+packages = ["src/m9", "scorer"]
+exclude = ["**/*.bak-*", "**/__pycache__/**"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"fixtures/dev/public.json" = "fixtures/dev/public.json"
+"fixtures/dev/private.json" = "fixtures/dev/private.json"
+"fixtures/sample/public.json" = "fixtures/sample/public.json"
+"fixtures/sample/private.json" = "fixtures/sample/private.json"
+"fixtures/trajectories/sample-responses.json" = "fixtures/trajectories/sample-responses.json"
