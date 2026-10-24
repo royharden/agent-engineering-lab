@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import html
+from copy import deepcopy
 from pathlib import Path
 
 from m9.contracts import bounded_local_path, canonical_json, content_hash
@@ -14,6 +15,53 @@ class ReportError(ValueError):
 
 _FILES = {"json": "results.json", "jsonl": "results.jsonl", "markdown": "results.md",
           "failures": "failures.md", "html": "report.html", "draws": "bootstrap-draws.json"}
+
+
+def _normalized_sample(bundle: dict) -> dict:
+    """Normalize only the v1 analysis schema's campaign provenance fields.
+
+    analyze has already validated one campaign across final snapshot rows. Raw
+    results retain those exact IDs/hashes; this independent copy is for comparing
+    two fresh keyless invocations, never for accounting authority or live data.
+    """
+    if bundle.get("mode") != "sample":
+        raise ReportError("sample_normalization_only")
+    # Do not silently carry new provenance/hash fields through a normalization
+    # version that has no declared recomputation rule for them.
+    expected = {"schema_version", "mode", "label", "input_hashes", "scorer_mapping",
+                "inference_state", "inference_reasons", "counts", "schedule_rows", "task_effects",
+                "success_summary", "cost_summary", "failures", "attempts", "non_model_costs",
+                "bootstrap", "reproduce", "limitations", "result_hash"}
+    if set(bundle) != expected:
+        raise ReportError("unsupported_normalization_schema")
+    campaigns = set()
+    for family in ("attempts", "non_model_costs"):
+        for row in bundle[family]:
+            campaign = row.get("campaign_id")
+            if row.get("mode") != "sample" or type(campaign) is not str:
+                raise ReportError("invalid_normalization_campaign")
+            campaigns.add(campaign)
+    if len(campaigns) > 1:
+        raise ReportError("mixed_normalization_campaigns")
+    normalized = deepcopy(bundle)
+    for family in ("attempts", "non_model_costs"):
+        for row in normalized[family]:
+            row["campaign_id"] = "sample-campaign"
+    # These are the only campaign-bearing projections in analysis schema v1.
+    # Schedule, artifact/scorer identities, seeds, failures, costs and exact draws
+    # are untouched. Never retain their raw campaign-dependent input hashes.
+    normalized["input_hashes"]["attempts"] = content_hash(normalized["attempts"])
+    normalized["input_hashes"]["non_model_costs"] = content_hash(normalized["non_model_costs"])
+    normalized["normalization"] = {
+        "rule_version": "sample-campaign-v1", "scope": "sample_only",
+        "fields": ["attempts[].campaign_id", "non_model_costs[].campaign_id"],
+        "replacement": "sample-campaign",
+        "raw_identity_location": "results.json",
+        "note": "Fresh invocation provenance remains in raw results and parent provenance.json; not research evidence.",
+    }
+    del normalized["result_hash"]
+    normalized["result_hash"] = content_hash(normalized)
+    return normalized
 
 
 def _display(value: object) -> str:
@@ -73,7 +121,7 @@ def _jsonl(bundle: dict) -> str:
 
 
 def render_report(bundle: dict, output_dir: str | Path) -> dict[str, str]:
-    """Write six fixed filenames to a fresh local directory without overwriting.
+    """Write six raw files plus sample-only normalized-results.json, exclusively.
 
     Caller must serialize report writers; symlink checks are a local filesystem
     boundary, not protection against a hostile concurrent directory replacement.
@@ -84,8 +132,12 @@ def render_report(bundle: dict, output_dir: str | Path) -> dict[str, str]:
     core = {k: v for k, v in bundle.items() if k != "result_hash"}
     if bundle.get("result_hash") != content_hash(core):
         raise ReportError("bundle_hash_mismatch")
+    normalized = _normalized_sample(bundle) if bundle.get("mode") == "sample" else None
     directory = Path(output_dir).absolute()
-    paths = {key: bounded_local_path(directory, name) for key, name in _FILES.items()}
+    filenames = dict(_FILES)
+    if normalized is not None:
+        filenames["normalized"] = "normalized-results.json"
+    paths = {key: bounded_local_path(directory, name) for key, name in filenames.items()}
     if any(path.exists() for path in paths.values()):
         raise ReportError("output_exists")
     sections = _sections(bundle)
@@ -95,6 +147,8 @@ def render_report(bundle: dict, output_dir: str | Path) -> dict[str, str]:
         f"## {title}\n\n{_markdown(value)}" for title, value in _failures(bundle)) + "\n"
     body = "".join(f"<section><h2>{html.escape(title)}</h2><pre>{html.escape(_display(value))}</pre></section>"
                    for title, value in sections)
+    normalized_link = ('<p><a href="normalized-results.json">Sample normalized comparison JSON</a> '
+                       '(sample-campaign-v1; raw provenance preserved)</p>' if normalized is not None else '')
     page = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             '<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; '
             'base-uri &#39;none&#39;; form-action &#39;none&#39;; frame-src &#39;none&#39;">'
@@ -103,17 +157,19 @@ def render_report(bundle: dict, output_dir: str | Path) -> dict[str, str]:
             '<p>Source construction; runtime and independent acceptance unverified.</p>'
             '<p><a href="results.json">JSON</a> | <a href="results.jsonl">JSONL</a> | '
             '<a href="results.md">Markdown</a> | <a href="failures.md">Failures</a> | '
-            '<a href="bootstrap-draws.json">Exact draws</a></p>' + body + '</body></html>\n')
+            '<a href="bootstrap-draws.json">Exact draws</a></p>' + normalized_link + body + '</body></html>\n')
     draws = {"schema_version": 1, "mode": bundle["mode"], "label": bundle["label"],
              "result_hash": bundle["result_hash"], "bootstrap": bundle["bootstrap"]}
     payloads = {"json": canonical_json(bundle) + "\n", "jsonl": _jsonl(bundle),
                 "markdown": markdown, "failures": failure_md,
                 "html": page, "draws": canonical_json(draws) + "\n"}
+    if normalized is not None:
+        payloads["normalized"] = canonical_json(normalized) + "\n"
     # Payload construction finishes before the first write. Exclusive creation
     # refuses races and leaves any partially written files for operator inspection.
     directory.mkdir(parents=True, exist_ok=True)
     for key, path in paths.items():
-        bounded_local_path(directory, _FILES[key])
+        bounded_local_path(directory, filenames[key])
         with path.open("x", encoding="utf-8", newline="\n") as target:
             target.write(payloads[key])
     return {key: str(path) for key, path in paths.items()}

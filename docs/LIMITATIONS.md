@@ -45,12 +45,26 @@ symlink/junction paths. Writers must be serialized; hostile concurrent filesyste
 replacement and partially written bundles require later validation/operator care.
 Generated output is not an accounting authority or an independent acceptance record.
 
+Each sample invocation has a fresh campaign identity; reopening a fresh database
+does not reset an existing campaign's monetary authority. Full results.json retains
+the original campaign IDs, input hashes and raw result_hash; CLI provenance.json
+retains invocation identity and task/script hashes. A seventh sample-only file,
+normalized-results.json, permits later comparison of two keyless invocations. Rule
+sample-campaign-v1 changes only campaign_id in copied attempts/non_model_costs to
+sample-campaign and recomputes those projection hashes and the normalized result_hash.
+It preserves all rows, amounts, unknowns, statuses, task/artifact/scorer/model identity,
+seeds, draws and failures. Raw results are not mutated. Unknown normalization schema
+extensions refuse instead of silently carrying unsupported provenance hashes.
+Live results are never normalized. No two-run runtime comparison has been performed.
+
 Deferred through INT: install/lock/type/runtime integration; hand-worked statistical
 reference arrays, correlated-family and deliberately unpaired/repeat-resampling
 fixtures; deterministic complete sample JSON and draws; missing/duplicate/orphan/
 hash/scorer/model/mode cases; all-attempt and common-charge accounting with retries,
 zero-pass/infinite/unknown/unpriced/Decimal-boundary probes; artifact-absence joins;
-HTML/Markdown injection and path/symlink safety; six report files and CLI integration;
+HTML/Markdown injection and path/symlink safety; six raw report files, sample-only
+normalized-results identity under changed campaign IDs and substantive script/output
+changes, live normalization exclusion, and CLI integration;
 full live corpus custody/scorer/dependence review and immutable provider/model/
 tokenizer/tariff/cap proofs; actual live campaign, independent acceptance, human
 two-minute rehearsal and separate manual publication decision. These are pending,
