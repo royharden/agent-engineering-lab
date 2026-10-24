@@ -1,0 +1,498 @@
+[
+  {
+    "task_id": "sample-n01",
+    "stratum": "nested_updates",
+    "input": {
+      "meeting": {
+        "room": "Cedar",
+        "participants": [
+          "Ari",
+          "Bo"
+        ],
+        "note": null
+      },
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "instructions": "Change meeting.room to \"Birch\". Preserve participants in exact order, nullable note and all other data.",
+    "public_constraints": {
+      "type": "object",
+      "properties": {
+        "audit": {
+          "type": "object",
+          "properties": {
+            "approved": {
+              "type": "boolean"
+            },
+            "marker": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "null"
+            },
+            "stamp": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "approved",
+            "marker",
+            "note",
+            "stamp"
+          ],
+          "additionalProperties": false
+        },
+        "meeting": {
+          "type": "object",
+          "properties": {
+            "note": {
+              "type": "null"
+            },
+            "participants": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "room": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "note",
+            "participants",
+            "room"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "audit",
+        "meeting"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "task_id": "sample-n02",
+    "stratum": "nested_updates",
+    "input": {
+      "lines": [
+        {
+          "id": "L1",
+          "quantity": 1
+        },
+        {
+          "id": "L2",
+          "quantity": 2
+        }
+      ],
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "instructions": "Set quantity of line id L2 to integer 4. Preserve identifiers, other rows, exact order and all unrelated data.",
+    "public_constraints": {
+      "type": "object",
+      "properties": {
+        "audit": {
+          "type": "object",
+          "properties": {
+            "approved": {
+              "type": "boolean"
+            },
+            "marker": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "null"
+            },
+            "stamp": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "approved",
+            "marker",
+            "note",
+            "stamp"
+          ],
+          "additionalProperties": false
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "quantity": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "quantity"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "audit",
+        "lines"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "task_id": "sample-c01",
+    "stratum": "conditional_changes",
+    "input": {
+      "rows": [
+        {
+          "id": "a",
+          "status": "pending",
+          "priority": 3,
+          "label": "normal"
+        },
+        {
+          "id": "b",
+          "status": "done",
+          "priority": 5,
+          "label": "normal"
+        },
+        {
+          "id": "c",
+          "status": "pending",
+          "priority": 2,
+          "label": "normal"
+        }
+      ],
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "instructions": "For pending rows with integer priority >= 3 set label to \"urgent\". Preserve all other fields/rows and exact order.",
+    "public_constraints": {
+      "type": "object",
+      "properties": {
+        "audit": {
+          "type": "object",
+          "properties": {
+            "approved": {
+              "type": "boolean"
+            },
+            "marker": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "null"
+            },
+            "stamp": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "approved",
+            "marker",
+            "note",
+            "stamp"
+          ],
+          "additionalProperties": false
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "priority": {
+                "type": "integer"
+              },
+              "status": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "priority",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "audit",
+        "rows"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "task_id": "sample-c02",
+    "stratum": "conditional_changes",
+    "input": {
+      "records": [
+        {
+          "id": "a",
+          "enabled": true,
+          "backup": null
+        },
+        {
+          "id": "b",
+          "enabled": false,
+          "backup": null
+        },
+        {
+          "id": "c",
+          "enabled": true,
+          "backup": ""
+        }
+      ],
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "instructions": "Only when enabled is Boolean true and backup is null, set backup to \"desk\". Preserve false flags, empty strings, other values, fields and order.",
+    "public_constraints": {
+      "type": "object",
+      "properties": {
+        "audit": {
+          "type": "object",
+          "properties": {
+            "approved": {
+              "type": "boolean"
+            },
+            "marker": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "null"
+            },
+            "stamp": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "approved",
+            "marker",
+            "note",
+            "stamp"
+          ],
+          "additionalProperties": false
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "enabled",
+              "id"
+            ],
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": [
+        "audit",
+        "records"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "task_id": "sample-i01",
+    "stratum": "interacting_constraints",
+    "input": {
+      "items": [
+        {
+          "id": "a",
+          "archived": false
+        },
+        {
+          "id": "b",
+          "archived": true
+        },
+        {
+          "id": "c",
+          "archived": false
+        }
+      ],
+      "count": 3,
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "instructions": "Remove archived=true items; preserve remaining relative order and every remaining item field. Set count to remaining item count; preserve all other data.",
+    "public_constraints": {
+      "type": "object",
+      "properties": {
+        "audit": {
+          "type": "object",
+          "properties": {
+            "approved": {
+              "type": "boolean"
+            },
+            "marker": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "null"
+            },
+            "stamp": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "approved",
+            "marker",
+            "note",
+            "stamp"
+          ],
+          "additionalProperties": false
+        },
+        "count": {
+          "type": "integer"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "archived": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "archived",
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "audit",
+        "count",
+        "items"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "task_id": "sample-i02",
+    "stratum": "interacting_constraints",
+    "input": {
+      "queue": [
+        {
+          "id": "a",
+          "selected": true
+        },
+        {
+          "id": "b",
+          "selected": false
+        },
+        {
+          "id": "c",
+          "selected": false
+        }
+      ],
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "instructions": "Set selected=true for queue row id b and move that row to the end. Preserve all other flags, fields and relative order of other rows.",
+    "public_constraints": {
+      "type": "object",
+      "properties": {
+        "audit": {
+          "type": "object",
+          "properties": {
+            "approved": {
+              "type": "boolean"
+            },
+            "marker": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "null"
+            },
+            "stamp": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "approved",
+            "marker",
+            "note",
+            "stamp"
+          ],
+          "additionalProperties": false
+        },
+        "queue": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "selected": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "selected"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "audit",
+        "queue"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

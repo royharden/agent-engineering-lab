@@ -1,0 +1,502 @@
+[
+  {
+    "task_id": "sample-n01",
+    "stratum": "nested_updates",
+    "mode": "sample",
+    "expected": {
+      "meeting": {
+        "room": "Birch",
+        "participants": [
+          "Ari",
+          "Bo"
+        ],
+        "note": null
+      },
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "assertions": [
+      {
+        "assertion_id": "full-answer",
+        "path": "",
+        "kind": "value",
+        "validator_catchable": false
+      },
+      {
+        "assertion_id": "root-type",
+        "path": "",
+        "kind": "type",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "root-keys",
+        "path": "",
+        "kind": "keys",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "semantic-target",
+        "path": "/meeting/room",
+        "kind": "value",
+        "validator_catchable": false
+      },
+      {
+        "assertion_id": "audit-preserved",
+        "path": "/audit",
+        "kind": "preservation",
+        "validator_catchable": false
+      },
+      {
+        "assertion_id": "integer-type",
+        "path": "/audit/marker",
+        "kind": "type",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "boolean-type",
+        "path": "/audit/approved",
+        "kind": "type",
+        "validator_catchable": true
+      }
+    ],
+    "provenance": {
+      "source": "authored_synthetic",
+      "split": "sample",
+      "author_app_callsign": "0010_Codex_GPT-61Sol_M9_DL3",
+      "independent_review": "pending",
+      "custody": "not_held_out",
+      "label": "SAMPLE / SIMULATED — not measured research"
+    }
+  },
+  {
+    "task_id": "sample-n02",
+    "stratum": "nested_updates",
+    "mode": "sample",
+    "expected": {
+      "lines": [
+        {
+          "id": "L1",
+          "quantity": 1
+        },
+        {
+          "id": "L2",
+          "quantity": 4
+        }
+      ],
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "assertions": [
+      {
+        "assertion_id": "full-answer",
+        "path": "",
+        "kind": "value",
+        "validator_catchable": false
+      },
+      {
+        "assertion_id": "root-type",
+        "path": "",
+        "kind": "type",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "root-keys",
+        "path": "",
+        "kind": "keys",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "semantic-target",
+        "path": "/lines/1/quantity",
+        "kind": "value",
+        "validator_catchable": false
+      },
+      {
+        "assertion_id": "audit-preserved",
+        "path": "/audit",
+        "kind": "preservation",
+        "validator_catchable": false
+      },
+      {
+        "assertion_id": "integer-type",
+        "path": "/audit/marker",
+        "kind": "type",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "boolean-type",
+        "path": "/audit/approved",
+        "kind": "type",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "order-lines",
+        "path": "/lines",
+        "kind": "array_order",
+        "validator_catchable": false
+      }
+    ],
+    "provenance": {
+      "source": "authored_synthetic",
+      "split": "sample",
+      "author_app_callsign": "0010_Codex_GPT-61Sol_M9_DL3",
+      "independent_review": "pending",
+      "custody": "not_held_out",
+      "label": "SAMPLE / SIMULATED — not measured research"
+    }
+  },
+  {
+    "task_id": "sample-c01",
+    "stratum": "conditional_changes",
+    "mode": "sample",
+    "expected": {
+      "rows": [
+        {
+          "id": "a",
+          "status": "pending",
+          "priority": 3,
+          "label": "urgent"
+        },
+        {
+          "id": "b",
+          "status": "done",
+          "priority": 5,
+          "label": "normal"
+        },
+        {
+          "id": "c",
+          "status": "pending",
+          "priority": 2,
+          "label": "normal"
+        }
+      ],
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "assertions": [
+      {
+        "assertion_id": "full-answer",
+        "path": "",
+        "kind": "value",
+        "validator_catchable": false
+      },
+      {
+        "assertion_id": "root-type",
+        "path": "",
+        "kind": "type",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "root-keys",
+        "path": "",
+        "kind": "keys",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "semantic-target",
+        "path": "/rows",
+        "kind": "value",
+        "validator_catchable": false
+      },
+      {
+        "assertion_id": "audit-preserved",
+        "path": "/audit",
+        "kind": "preservation",
+        "validator_catchable": false
+      },
+      {
+        "assertion_id": "integer-type",
+        "path": "/audit/marker",
+        "kind": "type",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "boolean-type",
+        "path": "/audit/approved",
+        "kind": "type",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "order-rows",
+        "path": "/rows",
+        "kind": "array_order",
+        "validator_catchable": false
+      }
+    ],
+    "provenance": {
+      "source": "authored_synthetic",
+      "split": "sample",
+      "author_app_callsign": "0010_Codex_GPT-61Sol_M9_DL3",
+      "independent_review": "pending",
+      "custody": "not_held_out",
+      "label": "SAMPLE / SIMULATED — not measured research"
+    }
+  },
+  {
+    "task_id": "sample-c02",
+    "stratum": "conditional_changes",
+    "mode": "sample",
+    "expected": {
+      "records": [
+        {
+          "id": "a",
+          "enabled": true,
+          "backup": "desk"
+        },
+        {
+          "id": "b",
+          "enabled": false,
+          "backup": null
+        },
+        {
+          "id": "c",
+          "enabled": true,
+          "backup": ""
+        }
+      ],
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "assertions": [
+      {
+        "assertion_id": "full-answer",
+        "path": "",
+        "kind": "value",
+        "validator_catchable": false
+      },
+      {
+        "assertion_id": "root-type",
+        "path": "",
+        "kind": "type",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "root-keys",
+        "path": "",
+        "kind": "keys",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "semantic-target",
+        "path": "/records",
+        "kind": "value",
+        "validator_catchable": false
+      },
+      {
+        "assertion_id": "audit-preserved",
+        "path": "/audit",
+        "kind": "preservation",
+        "validator_catchable": false
+      },
+      {
+        "assertion_id": "integer-type",
+        "path": "/audit/marker",
+        "kind": "type",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "boolean-type",
+        "path": "/audit/approved",
+        "kind": "type",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "order-records",
+        "path": "/records",
+        "kind": "array_order",
+        "validator_catchable": false
+      }
+    ],
+    "provenance": {
+      "source": "authored_synthetic",
+      "split": "sample",
+      "author_app_callsign": "0010_Codex_GPT-61Sol_M9_DL3",
+      "independent_review": "pending",
+      "custody": "not_held_out",
+      "label": "SAMPLE / SIMULATED — not measured research"
+    }
+  },
+  {
+    "task_id": "sample-i01",
+    "stratum": "interacting_constraints",
+    "mode": "sample",
+    "expected": {
+      "items": [
+        {
+          "id": "a",
+          "archived": false
+        },
+        {
+          "id": "c",
+          "archived": false
+        }
+      ],
+      "count": 2,
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "assertions": [
+      {
+        "assertion_id": "full-answer",
+        "path": "",
+        "kind": "value",
+        "validator_catchable": false
+      },
+      {
+        "assertion_id": "root-type",
+        "path": "",
+        "kind": "type",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "root-keys",
+        "path": "",
+        "kind": "keys",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "semantic-target",
+        "path": "/items",
+        "kind": "value",
+        "validator_catchable": false
+      },
+      {
+        "assertion_id": "audit-preserved",
+        "path": "/audit",
+        "kind": "preservation",
+        "validator_catchable": false
+      },
+      {
+        "assertion_id": "integer-type",
+        "path": "/audit/marker",
+        "kind": "type",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "boolean-type",
+        "path": "/audit/approved",
+        "kind": "type",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "order-items",
+        "path": "/items",
+        "kind": "array_order",
+        "validator_catchable": false
+      }
+    ],
+    "provenance": {
+      "source": "authored_synthetic",
+      "split": "sample",
+      "author_app_callsign": "0010_Codex_GPT-61Sol_M9_DL3",
+      "independent_review": "pending",
+      "custody": "not_held_out",
+      "label": "SAMPLE / SIMULATED — not measured research"
+    }
+  },
+  {
+    "task_id": "sample-i02",
+    "stratum": "interacting_constraints",
+    "mode": "sample",
+    "expected": {
+      "queue": [
+        {
+          "id": "a",
+          "selected": true
+        },
+        {
+          "id": "c",
+          "selected": false
+        },
+        {
+          "id": "b",
+          "selected": true
+        }
+      ],
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "assertions": [
+      {
+        "assertion_id": "full-answer",
+        "path": "",
+        "kind": "value",
+        "validator_catchable": false
+      },
+      {
+        "assertion_id": "root-type",
+        "path": "",
+        "kind": "type",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "root-keys",
+        "path": "",
+        "kind": "keys",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "semantic-target",
+        "path": "/queue",
+        "kind": "value",
+        "validator_catchable": false
+      },
+      {
+        "assertion_id": "audit-preserved",
+        "path": "/audit",
+        "kind": "preservation",
+        "validator_catchable": false
+      },
+      {
+        "assertion_id": "integer-type",
+        "path": "/audit/marker",
+        "kind": "type",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "boolean-type",
+        "path": "/audit/approved",
+        "kind": "type",
+        "validator_catchable": true
+      },
+      {
+        "assertion_id": "order-queue",
+        "path": "/queue",
+        "kind": "array_order",
+        "validator_catchable": false
+      }
+    ],
+    "provenance": {
+      "source": "authored_synthetic",
+      "split": "sample",
+      "author_app_callsign": "0010_Codex_GPT-61Sol_M9_DL3",
+      "independent_review": "pending",
+      "custody": "not_held_out",
+      "label": "SAMPLE / SIMULATED — not measured research"
+    }
+  }
+]

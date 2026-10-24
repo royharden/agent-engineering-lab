@@ -1,0 +1,963 @@
+[
+  {
+    "task_id": "dev-n01",
+    "stratum": "nested_updates",
+    "input": {
+      "preferences": {
+        "theme": "light",
+        "notifications": true
+      },
+      "nickname": "Rae",
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "instructions": "Set preferences.theme to \"dark\". Preserve everything else.",
+    "public_constraints": {
+      "type": "object",
+      "properties": {
+        "audit": {
+          "type": "object",
+          "properties": {
+            "approved": {
+              "type": "boolean"
+            },
+            "marker": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "null"
+            },
+            "stamp": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "approved",
+            "marker",
+            "note",
+            "stamp"
+          ],
+          "additionalProperties": false
+        },
+        "nickname": {
+          "type": "string"
+        },
+        "preferences": {
+          "type": "object",
+          "properties": {
+            "notifications": {
+              "type": "boolean"
+            },
+            "theme": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "notifications",
+            "theme"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "audit",
+        "nickname",
+        "preferences"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "task_id": "dev-n02",
+    "stratum": "nested_updates",
+    "input": {
+      "items": [
+        {
+          "id": "a",
+          "count": 2
+        },
+        {
+          "id": "b",
+          "count": 3
+        }
+      ],
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "instructions": "Set count of the second items row (id b) to integer 7. Keep row order and everything else.",
+    "public_constraints": {
+      "type": "object",
+      "properties": {
+        "audit": {
+          "type": "object",
+          "properties": {
+            "approved": {
+              "type": "boolean"
+            },
+            "marker": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "null"
+            },
+            "stamp": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "approved",
+            "marker",
+            "note",
+            "stamp"
+          ],
+          "additionalProperties": false
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "count": {
+                "type": "integer"
+              },
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "count",
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "audit",
+        "items"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "task_id": "dev-n03",
+    "stratum": "nested_updates",
+    "input": {
+      "contact": {
+        "secondary": null,
+        "note": null
+      },
+      "title": "Ops",
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "instructions": "Set contact.secondary to string \"desk\". Preserve all other fields including nulls.",
+    "public_constraints": {
+      "type": "object",
+      "properties": {
+        "audit": {
+          "type": "object",
+          "properties": {
+            "approved": {
+              "type": "boolean"
+            },
+            "marker": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "null"
+            },
+            "stamp": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "approved",
+            "marker",
+            "note",
+            "stamp"
+          ],
+          "additionalProperties": false
+        },
+        "contact": {
+          "type": "object",
+          "properties": {
+            "note": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "note"
+          ],
+          "additionalProperties": true
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "audit",
+        "contact",
+        "title"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "task_id": "dev-n04",
+    "stratum": "nested_updates",
+    "input": {
+      "settings": {
+        "a/b": {
+          "~tag": "old",
+          "keep": true
+        },
+        "sibling": {
+          "x": 2
+        }
+      },
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "instructions": "Within settings literal key \"a/b\", set literal key \"~tag\" to \"new\". Preserve all other data.",
+    "public_constraints": {
+      "type": "object",
+      "properties": {
+        "audit": {
+          "type": "object",
+          "properties": {
+            "approved": {
+              "type": "boolean"
+            },
+            "marker": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "null"
+            },
+            "stamp": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "approved",
+            "marker",
+            "note",
+            "stamp"
+          ],
+          "additionalProperties": false
+        },
+        "settings": {
+          "type": "object",
+          "properties": {
+            "a/b": {
+              "type": "object",
+              "properties": {
+                "keep": {
+                  "type": "boolean"
+                },
+                "~tag": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keep",
+                "~tag"
+              ],
+              "additionalProperties": false
+            },
+            "sibling": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "x"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "a/b",
+            "sibling"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "audit",
+        "settings"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "task_id": "dev-c01",
+    "stratum": "conditional_changes",
+    "input": {
+      "rows": [
+        {
+          "id": "a",
+          "active": true,
+          "score": 5,
+          "enabled": false
+        },
+        {
+          "id": "b",
+          "active": false,
+          "score": 9,
+          "enabled": false
+        },
+        {
+          "id": "c",
+          "active": true,
+          "score": 4,
+          "enabled": false
+        }
+      ],
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "instructions": "For each rows entry set enabled to true only if active is Boolean true and integer score >= 5; otherwise leave enabled unchanged. Preserve order and all other fields.",
+    "public_constraints": {
+      "type": "object",
+      "properties": {
+        "audit": {
+          "type": "object",
+          "properties": {
+            "approved": {
+              "type": "boolean"
+            },
+            "marker": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "null"
+            },
+            "stamp": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "approved",
+            "marker",
+            "note",
+            "stamp"
+          ],
+          "additionalProperties": false
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "active": {
+                "type": "boolean"
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string"
+              },
+              "score": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "active",
+              "enabled",
+              "id",
+              "score"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "audit",
+        "rows"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "task_id": "dev-c02",
+    "stratum": "conditional_changes",
+    "input": {
+      "orders": [
+        {
+          "total": 10,
+          "band": "standard",
+          "label": "x"
+        },
+        {
+          "total": 9,
+          "band": "standard",
+          "label": "y"
+        }
+      ],
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "instructions": "For orders with integer total >= 10 set band to \"priority\"; preserve other orders and all other fields/order.",
+    "public_constraints": {
+      "type": "object",
+      "properties": {
+        "audit": {
+          "type": "object",
+          "properties": {
+            "approved": {
+              "type": "boolean"
+            },
+            "marker": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "null"
+            },
+            "stamp": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "approved",
+            "marker",
+            "note",
+            "stamp"
+          ],
+          "additionalProperties": false
+        },
+        "orders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "band": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "total": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "band",
+              "label",
+              "total"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "audit",
+        "orders"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "task_id": "dev-c03",
+    "stratum": "conditional_changes",
+    "input": {
+      "rows": [
+        {
+          "owner": null
+        },
+        {
+          "owner": ""
+        },
+        {
+          "owner": "Lee"
+        }
+      ],
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "instructions": "Replace null owner values in rows with \"unassigned\". Keep empty strings and existing strings exactly; preserve all other data and order.",
+    "public_constraints": {
+      "type": "object",
+      "properties": {
+        "audit": {
+          "type": "object",
+          "properties": {
+            "approved": {
+              "type": "boolean"
+            },
+            "marker": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "null"
+            },
+            "stamp": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "approved",
+            "marker",
+            "note",
+            "stamp"
+          ],
+          "additionalProperties": false
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": [
+        "audit",
+        "rows"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "task_id": "dev-c04",
+    "stratum": "conditional_changes",
+    "input": {
+      "rows": [
+        {
+          "status": "open"
+        },
+        {
+          "status": "Open"
+        },
+        {
+          "status": "OPEN"
+        }
+      ],
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "instructions": "Replace only exact lowercase status \"open\" with \"closed\" in rows. Matching is case-sensitive; preserve all other data and order.",
+    "public_constraints": {
+      "type": "object",
+      "properties": {
+        "audit": {
+          "type": "object",
+          "properties": {
+            "approved": {
+              "type": "boolean"
+            },
+            "marker": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "null"
+            },
+            "stamp": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "approved",
+            "marker",
+            "note",
+            "stamp"
+          ],
+          "additionalProperties": false
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "audit",
+        "rows"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "task_id": "dev-i01",
+    "stratum": "interacting_constraints",
+    "input": {
+      "stock": [
+        {
+          "id": "a",
+          "count": 2,
+          "available": true,
+          "supplier": "s"
+        },
+        {
+          "id": "b",
+          "count": 0,
+          "available": false,
+          "supplier": "t"
+        }
+      ],
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "instructions": "For every stock row decrement count by 1 with lower bound 0, then set available to whether resulting count > 0. Preserve suppliers, identifiers, row order and other data.",
+    "public_constraints": {
+      "type": "object",
+      "properties": {
+        "audit": {
+          "type": "object",
+          "properties": {
+            "approved": {
+              "type": "boolean"
+            },
+            "marker": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "null"
+            },
+            "stamp": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "approved",
+            "marker",
+            "note",
+            "stamp"
+          ],
+          "additionalProperties": false
+        },
+        "stock": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "available": {
+                "type": "boolean"
+              },
+              "count": {
+                "type": "integer"
+              },
+              "id": {
+                "type": "string"
+              },
+              "supplier": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "available",
+              "count",
+              "id",
+              "supplier"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "audit",
+        "stock"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "task_id": "dev-i02",
+    "stratum": "interacting_constraints",
+    "input": {
+      "rows": [
+        {
+          "id": "a",
+          "label": "A"
+        },
+        {
+          "id": "b",
+          "label": "B"
+        },
+        {
+          "id": "c",
+          "label": "C"
+        }
+      ],
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "instructions": "Move row id c to front of rows. Keep all row fields and relative order of the other rows; preserve all other data.",
+    "public_constraints": {
+      "type": "object",
+      "properties": {
+        "audit": {
+          "type": "object",
+          "properties": {
+            "approved": {
+              "type": "boolean"
+            },
+            "marker": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "null"
+            },
+            "stamp": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "approved",
+            "marker",
+            "note",
+            "stamp"
+          ],
+          "additionalProperties": false
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "audit",
+        "rows"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "task_id": "dev-i03",
+    "stratum": "interacting_constraints",
+    "input": {
+      "rows": [
+        {
+          "id": "a",
+          "active": true
+        },
+        {
+          "id": "b",
+          "active": false
+        },
+        {
+          "id": "c",
+          "active": true
+        }
+      ],
+      "retained_count": 3,
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "instructions": "Remove rows with active false. Preserve relative order of remaining rows and their fields. Set retained_count to remaining row count; preserve everything else.",
+    "public_constraints": {
+      "type": "object",
+      "properties": {
+        "audit": {
+          "type": "object",
+          "properties": {
+            "approved": {
+              "type": "boolean"
+            },
+            "marker": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "null"
+            },
+            "stamp": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "approved",
+            "marker",
+            "note",
+            "stamp"
+          ],
+          "additionalProperties": false
+        },
+        "retained_count": {
+          "type": "integer"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "active": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "active",
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "audit",
+        "retained_count",
+        "rows"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "task_id": "dev-i04",
+    "stratum": "interacting_constraints",
+    "input": {
+      "flags": {
+        "alpha": false,
+        "beta": true,
+        "gamma": true
+      },
+      "enabled_count": 2,
+      "integer_marker": 1,
+      "audit": {
+        "stamp": "synthetic-v1",
+        "note": null,
+        "marker": 1,
+        "approved": false
+      }
+    },
+    "instructions": "Toggle Boolean flags alpha and beta only, then set enabled_count to the number of true flags. Keep gamma, integer_marker (integer, not Boolean), and other fields.",
+    "public_constraints": {
+      "type": "object",
+      "properties": {
+        "audit": {
+          "type": "object",
+          "properties": {
+            "approved": {
+              "type": "boolean"
+            },
+            "marker": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "null"
+            },
+            "stamp": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "approved",
+            "marker",
+            "note",
+            "stamp"
+          ],
+          "additionalProperties": false
+        },
+        "enabled_count": {
+          "type": "integer"
+        },
+        "flags": {
+          "type": "object",
+          "properties": {
+            "alpha": {
+              "type": "boolean"
+            },
+            "beta": {
+              "type": "boolean"
+            },
+            "gamma": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "additionalProperties": false
+        },
+        "integer_marker": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "audit",
+        "enabled_count",
+        "flags",
+        "integer_marker"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
