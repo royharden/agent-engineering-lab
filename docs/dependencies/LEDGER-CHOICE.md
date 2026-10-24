@@ -1,0 +1,7 @@
+# One ledger and deferred dependency validation
+
+Construction uses the narrow M9-owned sequential SQLite fallback. No captured S3 or prior-art code is copied. The promoted plan prefers S3 only after exact source/license closure and detached consumer conformance; source-only Dirty Mode defers that execution, so this run selects one fallback rather than shipping two ledgers. This is a provisional construction decision, not evidence of durability or accounting correctness.
+
+Python3.12 and Pydantic2 are declared in pyproject.toml. Hatchling is the declared packaging backend. No dependencies were installed, no lockfile generated and no package built. Future validation must lock reviewed dependencies, verify source/wheel fixture inclusion and run actual sample/ledger/scorer/statistical checks after Dirty Mode closes. No server, database service, model SDK, vendor tariff or provider is selected by these declarations.
+
+Accounting inputs are decimal strings; the ledger's exact internal integer units avoid ambient Decimal precision. Unknown/unpriced usage is distinct from confirmed simulated zero. Local source review does not prove provider bounds, disk crash behavior, campaign authority across files or actual charge conservation. Live readiness additionally needs one approved immutable provider/model/tokenizer, dated tariff, complete serialization bounds and the separately authorized `720b+q<=30` campaign quote.

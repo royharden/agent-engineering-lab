@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any, Literal
@@ -104,6 +105,30 @@ def canonical_json(value: Any) -> str:
     """Stable metadata/report serialization; rejects nonfinite JSON numbers."""
     return json.dumps(value, sort_keys=True, separators=(",", ":"),
                       ensure_ascii=False, allow_nan=False)
+
+
+def metadata_json_loads(raw: bytes, *, max_bytes: int = 32 * 1024 * 1024) -> Any:
+    """Bounded evidence metadata, allowing finite metric floats, never task JSON.
+
+    Transformation documents MUST use strict_json_loads instead. Decimal money
+    remains strings and is validated by its owning accounting/analysis boundary.
+    """
+    def finite_float(text: str) -> float:
+        value = float(text)
+        if not math.isfinite(value):
+            raise BoundaryError("invalid_metadata")
+        return value
+
+    if len(raw) > max_bytes:
+        raise BoundaryError("metadata_too_large")
+    try:
+        return json.loads(raw.decode("utf-8", errors="strict"),
+                          object_pairs_hook=_pairs, parse_float=finite_float,
+                          parse_constant=_no_float)
+    except BoundaryError:
+        raise
+    except (UnicodeError, ValueError, RecursionError):
+        raise BoundaryError("invalid_metadata") from None
 
 
 def content_hash(value: Any) -> str:
