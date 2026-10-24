@@ -57,6 +57,30 @@ seeds, draws and failures. Raw results are not mutated. Unknown normalization sc
 extensions refuse instead of silently carrying unsupported provenance hashes.
 Live results are never normalized. No two-run runtime comparison has been performed.
 
+The optional failure clinic is sample-only and assembled after policy submission.
+INT supplies independent diagnostic draft/final verdicts and reconstructed public
+checks; the report layer contains no scorer, gold, validator semantics or model
+calls. B0 displays withheld feedback. B1 feedback is explicitly labeled
+postsubmission_reconstruction, never captured request evidence. Authored intended
+labels may be absent; observed rescue/regression/stability/public-green-semantic-red
+or absence refers only to supplied simulated artifacts. Repeated scripts are
+authored replay, not independent evidence or measured validation-feedback benefit.
+Every planned row, missing/admin/unscorable state and original attempt reference
+remains visible. Clinic JSON/Markdown/static HTML are inert escaped display only.
+The clinic references the original final-only result identity/counts/costs/paired
+intervals without mutation, new allocations, extra intervals or best-of-two scores.
+Diagnostic draft scores never enter primary metrics or policy requests. Separate
+clinic_hash identifies diagnostic assembly, not research validity/custody.
+
+Clinic runtime validation is deferred: all36 planned-row joins, each transition and
+zero-category case, missing/admin/unscorable and absent-vs-empty artifact branches,
+wrong-stage/hash/scorer/mode/orphan/duplicate rejection, public checks and B0/B1
+provenance, raw metadata/gold leakage and injection/path/symlink/overwrite probes,
+all-attempt and original cost-reference conservation, unchanged final denominators
+and paired uncertainty, same-input determinism, source packaging/CLI integration
+and an actual staged walkthrough after Dirty Mode closes. No clinic output or
+diagnostic scorer execution has occurred in source construction.
+
 Deferred through INT: install/lock/type/runtime integration; hand-worked statistical
 reference arrays, correlated-family and deliberately unpaired/repeat-resampling
 fixtures; deterministic complete sample JSON and draws; missing/duplicate/orphan/
