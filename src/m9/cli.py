@@ -149,6 +149,83 @@ def _score(public: list[dict], private: dict, runs: list[dict],
     return verdicts
 
 
+def _clinic_diagnostics(diagnostics: list[dict]) -> list[dict]:
+    """Bound display metadata with explicit markers, never change validity."""
+    projected: list[dict] = []
+    for diagnostic in diagnostics[:255]:
+        path = diagnostic["path"]
+        if len(path.encode("utf-8", errors="strict")) > 1024:
+            projected.append({"code": "diagnostic_path_omitted", "path": ""})
+        else:
+            projected.append({"code": diagnostic["code"], "path": path})
+    if len(diagnostics) > 255:
+        projected.append({"code": "diagnostics_truncated", "path": ""})
+    return sorted(projected, key=lambda row: (row["code"], row["path"]))
+
+
+def _clinic_inputs(public: list[dict], private: dict, runs: list[dict],
+                   artifacts: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Diagnostic scorer calls occur after policy stop; never primary outcomes."""
+    from scorer import score_artifact
+    from m9.runner import mock_token_count
+    from m9.validator import bounded_feedback, validate_public
+
+    tasks = {task["task_id"]: task for task in public}
+    run_map = {row["run_id"]: row for row in runs}
+    draft_verdicts: list[dict] = []
+    public_checks: list[dict] = []
+    for artifact in artifacts:
+        row = run_map[artifact["run_id"]]
+        task = tasks[row["task_id"]]
+        draft = artifact.get("draft_text")
+        diagnostic_artifact = {
+            "run_id": row["run_id"], "mode": "sample", "draft_text": None,
+            "final_text": draft, "termination_code": None,
+            "state": ("completed" if isinstance(draft, str)
+                      and row["state"] in {"completed", "model_failed"} else "unscorable"),
+        }
+        # Original final verdict/counts are already fixed and never replaced by
+        # these separate diagnostic views of the draft document.
+        draft_verdicts.append(score_artifact(task, private[task["task_id"]], diagnostic_artifact))
+        stage_checks: dict = {}
+        full_draft_diagnostics = None
+        for stage, text in (("draft", draft), ("final", artifact.get("final_text"))):
+            if text is None:
+                stage_checks[stage] = None
+            else:
+                diagnostics = validate_public(text, task["public_constraints"])
+                # Validity and reconstructed B1 feedback use full diagnostics;
+                # only the clinic's display projection has stricter limits.
+                stage_checks[stage] = {"passed": not diagnostics,
+                                       "diagnostics": _clinic_diagnostics(diagnostics)}
+                if stage == "draft":
+                    full_draft_diagnostics = diagnostics
+        if row["condition"] == "B0":
+            feedback = "withheld"
+        elif full_draft_diagnostics is None:
+            feedback = None
+        else:
+            feedback = bounded_feedback(full_draft_diagnostics, tokenizer=mock_token_count)
+        public_checks.append({
+            "run_id": row["run_id"], "mode": "sample",
+            "provenance": "postsubmission_reconstruction",
+            "draft": stage_checks["draft"], "final": stage_checks["final"],
+            "feedback_text": feedback,
+        })
+    return draft_verdicts, public_checks
+
+
+def _render_clinic(public: list[dict], bundle: dict, verdicts: list[dict],
+                   ledger: dict, analysis: dict, drafts: list[dict], checks: list[dict],
+                   output_dir: Path) -> dict:
+    from m9.report import build_failure_clinic, render_failure_clinic
+
+    clinic = build_failure_clinic(public, bundle["runs"], bundle["artifacts"],
+                                  verdicts, drafts, ledger["attempts"], analysis,
+                                  checks, mode="sample")
+    return render_failure_clinic(clinic, output_dir)
+
+
 def _demo(args: argparse.Namespace) -> int:
     import scorer
     from scorer import load_sample_tasks
@@ -199,9 +276,15 @@ def _demo(args: argparse.Namespace) -> int:
                      snapshot["attempts"], mode="sample", seed=args.analysis_seed,
                      common_costs=snapshot["non_model_costs"])
     paths = render_report(result, root / "report")
+    drafts, checks = _clinic_inputs(public, private, bundle["runs"], bundle["artifacts"])
+    _write(root, "draft-verdicts.json", drafts)
+    _write(root, "public-checks.json", checks)
+    clinic_paths = _render_clinic(public, bundle, verdicts, snapshot, result,
+                                 drafts, checks, root / "clinic")
     print(SAMPLE_LABEL)
     print("Sample engineering output only; no measured research or live eligibility.")
     print(paths["markdown"])
+    print(clinic_paths["markdown"])
     return 0
 
 
@@ -214,6 +297,8 @@ def _eval(args: argparse.Namespace) -> int:
     verdicts = _input(args.verdicts)
     manifest = _input(args.seal)
     public = _input(args.tasks)
+    if bool(args.draft_verdicts) != bool(args.public_checks):
+        raise BoundaryError("clinic_evidence_requires_both_inputs")
     if not isinstance(bundle, dict) or not isinstance(ledger, dict) or not isinstance(verdicts, list):
         raise BoundaryError("invalid_evidence_shape")
     schedule = bundle["schedule"]
@@ -229,7 +314,15 @@ def _eval(args: argparse.Namespace) -> int:
     result = analyze(schedule, bundle["runs"], verdicts, ledger["attempts"],
                      mode="sample", seed=args.analysis_seed,
                      common_costs=ledger["non_model_costs"])
-    paths = render_report(result, _fresh_directory(args.out))
+    root = _fresh_directory(args.out)
+    paths = render_report(result, root)
+    if args.draft_verdicts:
+        drafts, checks = _input(args.draft_verdicts), _input(args.public_checks)
+        if not isinstance(drafts, list) or not isinstance(checks, list):
+            raise BoundaryError("invalid_clinic_evidence")
+        clinic_paths = _render_clinic(public, bundle, verdicts, ledger, result,
+                                     drafts, checks, root / "clinic")
+        print(clinic_paths["markdown"])
     print(SAMPLE_LABEL)
     print(paths["markdown"])
     return 0
@@ -275,6 +368,8 @@ def main(argv: list[str] | None = None) -> int:
     evaluate.add_argument("--verdicts", required=True)
     evaluate.add_argument("--seal", required=True, help="Matching sample-seal.json")
     evaluate.add_argument("--tasks", required=True, help="Matching sealed public-tasks.json; no private gold")
+    evaluate.add_argument("--draft-verdicts", help="Optional saved postsubmission diagnostic draft scores")
+    evaluate.add_argument("--public-checks", help="Required together with --draft-verdicts for clinic replay")
     evaluate.add_argument("--out", required=True, help="Fresh report output directory")
     evaluate.add_argument("--analysis-seed", type=int, default=1729)
     evaluate.set_defaults(handler=_eval)
