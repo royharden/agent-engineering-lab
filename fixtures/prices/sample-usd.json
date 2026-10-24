@@ -1,0 +1,11 @@
+{
+  "price_policy_id": "sample-zero-v1",
+  "mode": "sample",
+  "currency": "USD",
+  "label": "SAMPLE / SIMULATED — not measured research",
+  "requested_model": "mock-v1",
+  "reservation_usd": "0",
+  "known_cost_usd": "0",
+  "usage_state": "confirmed_zero",
+  "provenance": "Illustrative simulated accounting only; no provider, tariff, charge, execution or live-bound evidence. Local CPU and labor remain unpriced."
+}
