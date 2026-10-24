@@ -1,0 +1,67 @@
+{
+  "mode": "sample",
+  "label": "SAMPLE / SIMULATED — not measured research",
+  "provenance": "authored staged trajectories; not measured research or held-out evidence",
+  "by_task": {
+    "sample-n01": {
+      "B0": {
+        "draft": "{\"meeting\":{\"room\":\"Cedar\",\"participants\":[\"Ari\",\"Bo\"],\"note\":null},\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}",
+        "revise": "{\"meeting\":{\"room\":\"Cedar\",\"participants\":[\"Ari\",\"Bo\"],\"note\":null},\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}"
+      },
+      "B1": {
+        "draft": "{",
+        "revise": "{\"meeting\":{\"room\":\"Birch\",\"participants\":[\"Ari\",\"Bo\"],\"note\":null},\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}"
+      }
+    },
+    "sample-n02": {
+      "B0": {
+        "draft": "{\"lines\":[{\"id\":\"L1\",\"quantity\":1},{\"id\":\"L2\",\"quantity\":4}],\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}",
+        "revise": "{\"lines\":[{\"id\":\"L1\",\"quantity\":1},{\"id\":\"L2\",\"quantity\":2}],\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}"
+      },
+      "B1": {
+        "draft": "not json",
+        "revise": "{\"lines\":[{\"id\":\"L1\",\"quantity\":1},{\"id\":\"L2\",\"quantity\":4}],\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}"
+      }
+    },
+    "sample-c01": {
+      "B0": {
+        "draft": "{\"rows\":[{\"id\":\"a\",\"status\":\"pending\",\"priority\":3,\"label\":\"normal\"},{\"id\":\"b\",\"status\":\"done\",\"priority\":5,\"label\":\"normal\"},{\"id\":\"c\",\"status\":\"pending\",\"priority\":2,\"label\":\"normal\"}],\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}",
+        "revise": "{\"rows\":[{\"id\":\"a\",\"status\":\"pending\",\"priority\":3,\"label\":\"normal\"},{\"id\":\"b\",\"status\":\"done\",\"priority\":5,\"label\":\"normal\"},{\"id\":\"c\",\"status\":\"pending\",\"priority\":2,\"label\":\"normal\"}],\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}"
+      },
+      "B1": {
+        "draft": "{\"rows\":[{\"id\":\"a\",\"status\":\"pending\",\"priority\":3,\"label\":\"normal\"},{\"id\":\"b\",\"status\":\"done\",\"priority\":5,\"label\":\"normal\"},{\"id\":\"c\",\"status\":\"pending\",\"priority\":2,\"label\":\"normal\"}],\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}",
+        "revise": "{\"rows\":[{\"id\":\"a\",\"status\":\"pending\",\"priority\":3,\"label\":\"urgent\"},{\"id\":\"b\",\"status\":\"done\",\"priority\":5,\"label\":\"normal\"},{\"id\":\"c\",\"status\":\"pending\",\"priority\":2,\"label\":\"normal\"}],\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}"
+      }
+    },
+    "sample-c02": {
+      "B0": {
+        "draft": "{\"records\":[{\"id\":\"a\",\"enabled\":true,\"backup\":\"desk\"},{\"id\":\"b\",\"enabled\":false,\"backup\":null},{\"id\":\"c\",\"enabled\":true,\"backup\":\"desk\"}],\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}",
+        "revise": "{\"records\":[{\"id\":\"a\",\"enabled\":true,\"backup\":\"desk\"},{\"id\":\"b\",\"enabled\":false,\"backup\":null},{\"id\":\"c\",\"enabled\":true,\"backup\":\"desk\"}],\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}"
+      },
+      "B1": {
+        "draft": "{\"records\":[{\"id\":\"a\",\"enabled\":true,\"backup\":null},{\"id\":\"b\",\"enabled\":false,\"backup\":null},{\"id\":\"c\",\"enabled\":true,\"backup\":\"\"}],\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}",
+        "revise": "{\"records\":[{\"id\":\"a\",\"enabled\":true,\"backup\":\"desk\"},{\"id\":\"b\",\"enabled\":false,\"backup\":null},{\"id\":\"c\",\"enabled\":true,\"backup\":\"\"}],\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}"
+      }
+    },
+    "sample-i01": {
+      "B0": {
+        "draft": "{\"items\":[{\"id\":\"a\",\"archived\":false},{\"id\":\"c\",\"archived\":false}],\"count\":3,\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}",
+        "revise": "{\"items\":[{\"id\":\"a\",\"archived\":false},{\"id\":\"c\",\"archived\":false}],\"count\":3,\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}"
+      },
+      "B1": {
+        "draft": "{\"items\":[{\"id\":\"a\",\"archived\":false},{\"id\":\"b\",\"archived\":true},{\"id\":\"c\",\"archived\":false}],\"count\":3,\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}",
+        "revise": "{\"items\":[{\"id\":\"a\",\"archived\":false},{\"id\":\"c\",\"archived\":false}],\"count\":2,\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}"
+      }
+    },
+    "sample-i02": {
+      "B0": {
+        "draft": "{\"queue\":[{\"id\":\"a\",\"selected\":false},{\"id\":\"c\",\"selected\":false},{\"id\":\"b\",\"selected\":true}],\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}",
+        "revise": "{\"queue\":[{\"id\":\"a\",\"selected\":false},{\"id\":\"c\",\"selected\":false},{\"id\":\"b\",\"selected\":true}],\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}"
+      },
+      "B1": {
+        "draft": "{\"queue\":[{\"id\":\"a\",\"selected\":true},{\"id\":\"b\",\"selected\":false},{\"id\":\"c\",\"selected\":false}],\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}",
+        "revise": "{\"queue\":[{\"id\":\"a\",\"selected\":true},{\"id\":\"c\",\"selected\":false},{\"id\":\"b\",\"selected\":true}],\"audit\":{\"stamp\":\"synthetic-v1\",\"note\":null,\"marker\":1,\"approved\":false}}"
+      }
+    }
+  }
+}
