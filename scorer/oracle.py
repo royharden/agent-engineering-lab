@@ -65,18 +65,20 @@ def score_artifact(public_task: Mapping[str, Any], private_task: Mapping[str, An
         verdict["run_id"] = artifact["run_id"]
         if artifact.get("mode") != "sample":
             raise BoundaryError("mode_mismatch")
-        validate_pair(public_task, private_task)
-        verdict["scorer_hash"] = _identity(private_task)
         final = artifact.get("final_text")
         if final is not None and type(final) is not str:
             raise BoundaryError("invalid_artifact")
+        final_hash = artifact_hash(final)
+        if "artifact_hash" in artifact and artifact["artifact_hash"] != (
+                None if final is None else final_hash):
+            raise BoundaryError("artifact_hash_mismatch")
+        # Admit only a validated envelope, before corpus or identity faults can
+        # suppress scoring. Their unscorable verdict still binds the real text.
+        verdict["artifact_hash"] = final_hash
         if final is None:
             verdict["diagnostics"].append(_diagnostic("final_artifact_absent"))
-        else:
-            verdict["artifact_hash"] = artifact_hash(final)
-        if "artifact_hash" in artifact and artifact["artifact_hash"] != (
-                None if final is None else verdict["artifact_hash"]):
-            raise BoundaryError("artifact_hash_mismatch")
+        validate_pair(public_task, private_task)
+        verdict["scorer_hash"] = _identity(private_task)
         state = artifact.get("state")
         if state in _ADMIN_STATES:
             verdict["diagnostics"].append(_diagnostic("administrative_unscorable"))
