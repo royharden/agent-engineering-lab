@@ -1,4 +1,4 @@
-"""Source-only construction; statistical reference/runtime validation is deferred.
+"""Deterministic analysis of sealed row projections.
 
 Inputs are final ledger snapshots, never the ledger's transition-event JSONL.
 No input can confer research authorization, scorer validity or task independence.
@@ -306,6 +306,11 @@ def _analyze(schedule, runs, verdicts, attempts, mode, seed, common_costs):
     scorer_map, failures, scorer_drift = {}, [], set()
     for run_id, verdict in scored.items():
         task_id = planned[run_id]["task_id"]
+        # The scorer's safe failure envelope has no certified identity. Retain
+        # that unscorable observation without admitting it as a task oracle.
+        if verdict.get("scorer_hash") == "unavailable" and verdict.get("status") == "unscorable":
+            reasons.add("unavailable_scorer_identity")
+            continue
         scorer = _hash(verdict.get("scorer_hash"))
         if scorer_map.setdefault(task_id, scorer) != scorer:
             scorer_drift.add(task_id)
@@ -471,7 +476,7 @@ def _analyze(schedule, runs, verdicts, attempts, mode, seed, common_costs):
                                        for c in CONDITIONS},
                      "cost_interval_state": "available" if cost_known else "suppressed_unknown_money"}
     limitations = [
-        "Source construction only; runtime, reference arrays and integrated outputs remain unverified.",
+        "This bundle does not establish independent product acceptance or statistical reference validation.",
         "Intervals approximate task-sampling uncertainty conditional on task independence and pinned model; no coverage guarantee.",
         "Scorer identity consistency does not establish independent oracle validity or custody.",
         "Thirty hand-authored live tasks and rare outcomes limit precision; repeats are not independent tasks.",
@@ -498,7 +503,7 @@ def _analyze(schedule, runs, verdicts, attempts, mode, seed, common_costs):
                             "stratum_indices": dict(zip(STRATA, strata_indices)),
                             "draw_indices": draws, "intervals": intervals},
               "reproduce": {"command": "python scripts/eval.py --help", "schema_version": 1,
-                            "note": "Use sealed input hashes and recorded analysis seed; command wiring is INT-owned and unverified."},
+                            "note": "Use sealed input hashes and recorded analysis seed; supply all saved evidence paths to the CLI."},
               "limitations": limitations}
     bundle["result_hash"] = content_hash(bundle)
     return bundle

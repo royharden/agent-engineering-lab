@@ -2,7 +2,7 @@
 
 Only the integration owner supplies independent diagnostic scores/public checks.
 This module performs no scoring, validation semantics, transport or extra calls.
-Source construction only: runtime and independent acceptance remain unverified.
+Diagnostic assembly does not establish independent acceptance.
 """
 
 from __future__ import annotations
@@ -378,6 +378,8 @@ def build_failure_clinic(public_tasks: list[dict], runs: list[dict], artifacts: 
              "scorer_mapping_hash_mismatch")
     for summary in summaries.values():
         scorer = summary.get("scorer_hash")
+        if scorer == "unavailable" and summary.get("verdict_status") == "unscorable":
+            continue
         if scorer is not None:
             _digest(scorer)
             task_id = summary["task_id"]
@@ -490,7 +492,7 @@ def build_failure_clinic(public_tasks: list[dict], runs: list[dict], artifacts: 
                              "diagnostic_scores": "producer_supplied_separate_scorer"},
               "analysis_reference": reference, "common_cost_references": safe_nonmodel,
               "rows": rows, "class_counts": counts, "flag_counts": flag_counts,
-              "limitations": ["Source construction; runtime and independent acceptance unverified.",
+              "limitations": ["This diagnostic bundle does not establish independent product or research acceptance.",
                   "Simulated diagnostic transitions are authored replay, not measured effects or independent repeats.",
                   "Reconstructed feedback is not captured request evidence; no clinic data is fed to a policy.",
                   "Diagnostic draft scores never replace final scores, primary counts, costs or paired intervals.",
