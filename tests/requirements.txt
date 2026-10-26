@@ -1,0 +1,21 @@
+# Historical RV1 pre-integration environment snapshot at cda8313.
+# NOT an installation input or dependency authority.
+# Canonical environment: repository uv.lock plus scripts/bootstrap.ps1 from D6.
+# Retained below only to attribute the original RV1 test execution.
+# observed: annotated-types==0.8.0
+# observed: build==1.3.0
+# observed: colorama==0.4.6
+# observed: hatchling==1.27.0
+# observed: iniconfig==2.3.1
+# observed: packaging==26.3
+# observed: pathspec==1.1.1
+# observed: pluggy==1.7.0
+# observed: pydantic==2.12.5
+# observed: pydantic-core==2.41.5
+# observed: pygments==2.21.0
+# observed: pyproject-hooks==1.3.3
+# observed: pytest==8.4.2
+# observed: ruff==0.14.2
+# observed: trove-classifiers==2026.9.21.13
+# observed: typing-extensions==4.16.0
+# observed: typing-inspection==0.4.4
