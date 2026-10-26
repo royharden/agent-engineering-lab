@@ -38,6 +38,7 @@ class EvalGateControls(unittest.TestCase):
     def setUp(self):
         # Preserve the controls and reports just like other eval artifacts.
         self.control_root = Path(tempfile.mkdtemp(prefix="m9-eval-gates-"))
+        self.root = self.control_root
 
     def runner(self, scenario):
         identities = sorted(run.REQUIRED_TESTS)
@@ -161,7 +162,7 @@ class EvalGateControls(unittest.TestCase):
         self.assertEqual((code, summary["passed"], summary["tests_run"]), (0, True, 2))
         self.assertEqual(set(summary["module_provenance"]), {"m9", "scorer"})
         for path in summary["module_provenance"].values():
-            self.assertTrue(Path(path).is_relative_to(output / "installed"))
+            self.assertTrue(Path(path).resolve().is_relative_to((output / "installed").resolve()))
         staged = {path.relative_to(output / "public-harness").as_posix()
                   for path in (output / "public-harness").rglob("*") if path.is_file()
                   and "__pycache__" not in path.parts}
@@ -180,6 +181,25 @@ class EvalGateControls(unittest.TestCase):
                 self.assertTrue(any(error.startswith(missing + ": ModuleNotFoundError")
                                     for error in summary["provenance_errors"]))
                 self.assertIn("wheel_module_provenance", summary["gate_failures"])
+        # Exercise the actual --copy-artifacts path with the stable base, after
+        # control_root has moved to a scenario child. Keep the copy outside it.
+        output = Path(tempfile.mkdtemp(prefix="m9-eval-copy-")) / "retained"
+        cases = [control_case(identity) for identity in sorted(run.REQUIRED_TESTS)]
+        cases[0].root = self.root
+        with patch.object(unittest.defaultTestLoader, "discover",
+                          return_value=unittest.TestSuite(cases)), \
+             redirect_stderr(io.StringIO()), redirect_stdout(io.StringIO()):
+            code = run.main(["--out", str(output), "--copy-artifacts"])
+        self.assertEqual(code, 0)
+        retained = output / "artifacts" / self.root.name
+        report = json.loads((output / "eval-summary.json").read_text(encoding="utf-8"))
+        self.assertIn(str(retained), report["copied_artifacts"])
+        for scenario in ("scorer", "m9"):
+            for relative in ("m9_gate_control-1.0-py3-none-any.whl",
+                             "wheel-check/wheel-result.json", "wheel-check/wheel-suite.json",
+                             "wheel-check/wheel-test.log"):
+                self.assertEqual((retained / scenario / relative).read_bytes(),
+                                 (self.root / scenario / relative).read_bytes())
 
     def test_wheel_empty_missing_skipped_and_failing_suites_fail_closed(self):
         root = self.control_root

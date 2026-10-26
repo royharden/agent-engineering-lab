@@ -73,7 +73,7 @@ class EvidenceResult(unittest.TextTestResult):
 
     def stopTest(self, test):
         root = getattr(test, "root", None)
-        if isinstance(root, Path) and root.name.startswith("m9-rv2-"):
+        if isinstance(root, Path) and root.name.startswith(("m9-rv2-", "m9-eval-gates-")):
             self.artifact_roots.add(root)
         super().stopTest(test)
 
