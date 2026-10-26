@@ -6,6 +6,7 @@ import hashlib
 from pathlib import Path
 from typing import Any, Mapping
 
+from m9 import contracts as wire_contracts
 from m9.contracts import (
     BoundaryError, FAILURE_PRECEDENCE, artifact_hash, bounded_local_path,
     content_hash, opaque_id, strict_json_loads,
@@ -31,7 +32,14 @@ def _equal(left: Any, right: Any) -> bool:
 def _identity(private: Mapping[str, Any]) -> str:
     sources = {}
     for name in ("scorer/__init__.py", "scorer/oracle.py", "scorer/tasks.py", "src/m9/contracts.py"):
-        path = bounded_local_path(_ROOT, name)
+        if name == "src/m9/contracts.py":
+            # Hash the module actually used by this scorer. Wheels install m9
+            # directly, while source checkouts keep it beneath src/. Retain the
+            # logical source key so layout alone does not change identity.
+            module_path = Path(wire_contracts.__file__).absolute()
+            path = bounded_local_path(module_path.parent, module_path.name)
+        else:
+            path = bounded_local_path(_ROOT, name)
         sources[name] = hashlib.sha256(path.read_bytes()).hexdigest()
     return content_hash({"identity_version": "sample-scorer-v1", "sources": sources,
                          "private_task": dict(private)})
@@ -57,18 +65,20 @@ def score_artifact(public_task: Mapping[str, Any], private_task: Mapping[str, An
         verdict["run_id"] = artifact["run_id"]
         if artifact.get("mode") != "sample":
             raise BoundaryError("mode_mismatch")
-        validate_pair(public_task, private_task)
-        verdict["scorer_hash"] = _identity(private_task)
         final = artifact.get("final_text")
         if final is not None and type(final) is not str:
             raise BoundaryError("invalid_artifact")
+        final_hash = artifact_hash(final)
+        if "artifact_hash" in artifact and artifact["artifact_hash"] != (
+                None if final is None else final_hash):
+            raise BoundaryError("artifact_hash_mismatch")
+        # Admit only a validated envelope, before corpus or identity faults can
+        # suppress scoring. Their unscorable verdict still binds the real text.
+        verdict["artifact_hash"] = final_hash
         if final is None:
             verdict["diagnostics"].append(_diagnostic("final_artifact_absent"))
-        else:
-            verdict["artifact_hash"] = artifact_hash(final)
-        if "artifact_hash" in artifact and artifact["artifact_hash"] != (
-                None if final is None else verdict["artifact_hash"]):
-            raise BoundaryError("artifact_hash_mismatch")
+        validate_pair(public_task, private_task)
+        verdict["scorer_hash"] = _identity(private_task)
         state = artifact.get("state")
         if state in _ADMIN_STATES:
             verdict["diagnostics"].append(_diagnostic("administrative_unscorable"))
