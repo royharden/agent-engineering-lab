@@ -20,7 +20,7 @@ Use the explicit OUTER-shell [README commands](../README.md) for the canonical
 `uv.lock`/PowerShell bootstrap, core checker, public eval runner and fresh sample/
 replay paths. See [setup](dependencies/BOOTSTRAP.md) and [limits](LIMITATIONS.md).
 Read reporter counts and exact target/provenance rather than infer acceptance from
-an exit code. Do not repeat unchanged runtime work for this documentation update.
+an exit code.
 
 | Genuine remaining gate | Required evidence or authority |
 |---|---|
