@@ -7,16 +7,55 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import zipfile
 
+ROOT = Path(__file__).resolve().parents[1]
 
-def main():
+# This runs under -I. Only the wheel and an explicitly staged public harness are
+# added; neither the checkout root nor its src directory is an import fallback.
+CHILD_SCRIPT = """
+import importlib
+import json
+from pathlib import Path
+import sys
+import unittest
+
+installed, harness, report = map(Path, sys.argv[1:])
+sys.path[:0] = [str(installed), str(harness)]
+from evals.run import WHEEL_REQUIRED_TESTS, run_suite
+
+provenance = {}
+provenance_errors = []
+for name in ("m9", "scorer"):
+    try:
+        module = importlib.import_module(name)
+        origin = Path(module.__file__).resolve(strict=True)
+        if not origin.is_relative_to(installed.resolve()):
+            raise ValueError(f"{name} resolved outside extracted wheel: {origin}")
+        provenance[name] = str(origin)
+    except Exception as exc:
+        provenance_errors.append(f"{name}: {type(exc).__name__}: {exc}")
+suite = (unittest.TestSuite() if provenance_errors else
+         unittest.defaultTestLoader.discover(str(harness / "tests_evals"),
+                                            pattern="test_public_dev.py"))
+_, summary = run_suite(suite, WHEEL_REQUIRED_TESTS)
+summary.update(module_provenance=provenance, provenance_errors=provenance_errors)
+if provenance_errors:
+    summary["gate_failures"].append("wheel_module_provenance")
+    summary["passed"] = False
+report.write_text(json.dumps(summary, indent=2) + "\\n", encoding="utf-8")
+raise SystemExit(0 if summary["passed"] else 1)
+"""
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--wheel", required=True)
     parser.add_argument("--out", required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     wheel = Path(args.wheel).resolve(strict=True)
     output = Path(args.out).absolute()
     output.mkdir(parents=True, exist_ok=False)
@@ -32,20 +71,28 @@ def main():
             if (member.external_attr >> 16) & 0o170000 == 0o120000:
                 raise ValueError("wheel symlink")
         archive.extractall(installed)
-    root = Path(__file__).resolve().parents[1]
-    script = ("import sys,unittest;sys.path[:0]=[sys.argv[1],sys.argv[2]];"
-              "suite=unittest.defaultTestLoader.discover(sys.argv[3],pattern='test_public_dev.py');"
-              "result=unittest.TextTestRunner(verbosity=2).run(suite);"
-              "raise SystemExit(0 if result.wasSuccessful() else 1)")
-    process = subprocess.run([sys.executable, "-I", "-c", script, str(installed),
-                              str(root), str(root/"tests_evals")], capture_output=True, text=True)
+    harness = output / "public-harness"
+    for relative in ("evals/__init__.py", "evals/run.py", "evals/public_dev.py",
+                     "tests_evals/test_public_dev.py", "fixtures/dev/public.json"):
+        target = harness / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / relative, target)
+    child_report = output / "wheel-suite.json"
+    process = subprocess.run([sys.executable, "-I", "-c", CHILD_SCRIPT, str(installed),
+                              str(harness), str(child_report)],
+                             cwd=harness, capture_output=True, text=True)
     (output/"wheel-test.log").write_text(process.stdout+process.stderr, encoding="utf-8")
-    (output/"wheel-result.json").write_text(json.dumps(dict(
+    summary = json.loads(child_report.read_text(encoding="utf-8")) if child_report.exists() else dict(
+        passed=False, gate_failures=["child_report_missing"])
+    passed = process.returncode == 0 and summary.get("passed") is True
+    summary.update(
         wheel_sha256=hashlib.sha256(wheel.read_bytes()).hexdigest(), exit_code=process.returncode,
+        passed=passed,
         command="isolated installed-wheel public development answer/mutation suite",
-        scope="12 authored public dev tasks; no hidden corpus or paid model"), indent=2)+"\n", encoding="utf-8")
+        scope="12 authored public dev tasks; no hidden corpus or paid model")
+    (output/"wheel-result.json").write_text(json.dumps(summary, indent=2)+"\n", encoding="utf-8")
     print(process.stdout+process.stderr)
-    return process.returncode
+    return 0 if passed else 1
 
 
 if __name__ == "__main__":
