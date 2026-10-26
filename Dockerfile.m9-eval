@@ -12,5 +12,5 @@ COPY fixtures/trajectories/sample-responses.json fixtures/trajectories/sample-re
 COPY evals/ evals/
 COPY tests_evals/ tests_evals/
 ENV PYTHONDONTWRITEBYTECODE=1
-ENV TMPDIR=/evidence
-CMD ["python", "evals/run.py", "--out", "/evidence/eval"]
+ENV TMPDIR=/tmp
+CMD ["python", "evals/run.py", "--out", "/evidence/eval", "--copy-artifacts"]
