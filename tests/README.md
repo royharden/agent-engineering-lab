@@ -1,8 +1,12 @@
 # Offline regression gate
 
-Use Python 3.12 and a project-local virtual environment. Install the exact test
-dependencies from `tests/requirements.txt`, then run `python scripts/check.py`
-(PowerShell: `scripts/check.ps1`). The runner installs nothing, uses a fresh
+Use Python 3.12 and a project-local virtual environment. The canonical dependency
+authority is D6's repository `uv.lock`: after its packaging commit is integrated,
+run `scripts/bootstrap.ps1` from the OUTER shell using its absolute project path,
+then run that checkout's `.venv` Python with `scripts/check.py` (PowerShell:
+`scripts/check.ps1`). `tests/requirements.txt` is only a commented historical
+record of RV1's original pre-integration environment; do not install from it.
+The runner installs nothing, uses a fresh
 `.agent-work/checks/<id>/` directory and retains its JUnit results and artifacts.
 Do not reuse a pytest `--basetemp`: pytest removes an existing directory.
 
