@@ -1,36 +1,101 @@
 # Agent Engineering Lab
 
-Source construction for a bounded study of validation feedback in matched two-call JSON transformation policies: sample public tasks → draft → bounded public validation → revise → separate final scorer → all-attempt ledger → paired report.
+A bounded study of validation feedback in matched two-call JSON transformations:
+public task → draft → bounded public validation → revise → separate final semantic
+score → all-attempt ledger → paired report.
 
-**SAMPLE / SIMULATED — not measured research.** NORMAL-mode keyless validation has started. On Python 3.12.13, a local editable installation and two complete sample executions passed; normalized analysis and bootstrap draw indices matched across fresh campaign identities. Saved-evidence replay reproduced all seven report files and three clinic files byte for byte. These are local engineering checks; independent reviewer suites, combined-tree validation and product acceptance remain required. No live calls or paid experiments ran.
+**SAMPLE / SIMULATED — not measured research.** Sample/dev execution is keyless.
+Six authored sample tasks produce 36 policy runs and 72 simulated generation
+attempts. Twelve development tasks are separate. Repeats replay authored scripts;
+repairs, regressions and apparent differences are illustrative, not measured effects.
+Final artifacts alone determine primary success; diagnostic draft scores never
+replace them. B0 withholds feedback; B1 receives bounded public checks. The clinic's
+feedback is postsubmission reconstruction, never a captured request trace.
 
-Mock/sample mode is designed to read no keys and make no network calls. Live execution is disabled pending separate approval, immutable model/tokenizer/price/bound proof, independent fresh held-out custody and scoring review. A USD30 future ceiling is not spend permission. A sample cannot satisfy the required 30-task, three-repeat, two-condition real study.
+Engineering checkpoint, 2026-10-26, before final INT acceptance:
 
-No leaderboard, generic harness UI, server, coding sandbox or model judge is included. See [deferred validation](docs/DEFERRED-VALIDATION.md) for activation and evidence still required. Local source commits only; no remote or publication is authorized.
+| Evidence owner and pinned scope | Observed result | Boundary |
+|---|---|---|
+| D6 packaging `b3b1aa7`, scoped independent review; INT locked bootstrap/build | Python 3.12.13, Pydantic 2.12.5, canonical lock, editable fixtures, sdist/wheel build passed | Installation/build evidence, not product acceptance |
+| INT combined product/test `f23d4af` | 62 core pytest cases and scoped Ruff passed, including detached-wheel coverage | Final committed-tree rerun after eval integration remains pending at this checkpoint |
+| INT isolated installed-wheel console entrypoint | Sample: 36 rows, 72 attempts, 36 verdicts; saved-evidence replay: seven report plus three clinic files byte-identical | Actual installed `m9.exe` execution; not inferred from editable imports |
+| D8 producer `9e72baf` + D9 consumer `eac5ba0`, independent HIGH seam review | Unscorable artifact binding and strict consumer joins passed | No relaxation of forged-hash rejection or research scorer certification |
+| RV2 public eval `8f26c50` against product `f23d4af`, RV1 independent XHIGH review | 33 source + 2 extracted-wheel tests passed in both dependency-only and canonical editable environments; original 28 source cases retained, five controls added | Public dev/sample and exact target/provenance checks only; final corrected Docker batch pending |
+| D9 agent-run terminal rehearsal on `f23d4af`, reconciled by INT | 35.812 seconds excluding setup; ten replay files byte-identical | Not human pacing, browser layout QA or independent product acceptance |
 
-The source defines B0/B1 with equal draft/revise allowances. B0 receives withheld validation; B1 receives bounded public codes/paths. Each policy's final artifact alone is scored. Twelve authored development tasks and six sample tasks occupy separate public/private JSON files. Sample gold is not a held-out custody boundary or independently certified research gold. The mock uses authored staged response strings, including intended repairs, regressions and public-schema-green semantic mistakes. Three repeats replay the same scripts; any resulting difference is simulated and cannot estimate a causal model benefit.
+The earlier colocated Docker diagnostic passed 28 cases on an older eval candidate;
+it does not establish that the corrected Docker batch passed. Final committed-tree
+validation, corrected Docker evidence and INT acceptance remain separate. See
+[validation status](docs/DEFERRED-VALIDATION.md) and [limitations](docs/LIMITATIONS.md).
+No live calls, key requests, spend, publication or real devices are authorized.
 
-[API-contract task cards](docs/protocol/API-CONTRACT-TASK-CARDS.md) frame the same six public transformations as synthetic integration migrations. They introduce no endpoint, new task or extra experimental factor. The [future live profile](docs/provider/FUTURE-LIVE-PROFILE.json) records the delegated provider/model/control and USD3/22/5 tranches; all activation flags remain disabled. Availability, tokenizer, tariff and full bounds still need later evidence, and no keys may be requested before an explicit live-phase start.
-
-A sample engineering seal binds public membership, seeded counterbalanced schedule and optional source annotations. Its six tasks produce 36 planned policy rows. Each invocation has a separate monetary campaign UUID; deterministic study/schedule identity remains distinct. The SQLite ledger is the single accounting authority; final snapshot rows feed analysis once, while transition JSONL is an inspectable projection. Confirmed simulated zero, unknown liability and unpriced work have different meanings.
-
-Run the commands below from the OUTER shell, using the assigned checkout path. A Python 3.12 editable install and the sample/replay paths have been exercised locally. Lock generation, wheel fixture packaging and independent validation remain separate checks. Output directories must be fresh; there is no automatic resume or overwrite.
+Run from OUTER with the exact combined checkout containing reviewed setup,
+product, tests and evals. This example targets the integration checkout; use the
+actual assigned checkout for another authorized run. Keep outputs fresh and retain
+existing evidence. `uv` 0.11.19 is the tested prerequisite; `uv.lock` is dependency
+authority, not `tests/requirements.txt`.
 
 ```powershell
-uv run --project ".\agent-engineering-lab" python ".\agent-engineering-lab\scripts\demo.py" --mode sample --out ".\agent-engineering-lab\runs\sample-a"
-uv run --project ".\agent-engineering-lab" m9 study seal ".\agent-engineering-lab\docs\protocol\sample-protocol.json" --out ".\agent-engineering-lab\runs\seal-a"
+$m9Project = 'C:\Worktrees\PortfolioBuilder\agent-engineering-lab\R03-INT-integration'
+$m9Evidence = Join-Path $m9Project ('.agent-work\readme-' + [Guid]::NewGuid().ToString('N'))
+& "$m9Project\scripts\bootstrap.ps1" -Build
+& "$m9Project\.venv\Scripts\python.exe" "$m9Project\scripts\check.py" --target $m9Project
+& "$m9Project\.venv\Scripts\python.exe" "$m9Project\evals\run.py" --product-root $m9Project --out "$m9Evidence\public-evals" --copy-artifacts
+& "$m9Project\.venv\Scripts\m9.exe" demo --mode sample --out "$m9Evidence\sample"
 ```
 
-The sample source writes `sample-seal.json`, `public-tasks.json`, `source-pins.json`, `provenance.json`, `run.json`, `ledger.json`, `ledger-events.jsonl` and `verdicts.json`. Evidence-only analysis reconstructs the complete canonical schedule from the sealed public tasks and protocol rather than trusting self-consistent hashes alone. Reports contain `results.json`, `results.jsonl`, `results.md`, `failures.md`, `report.html` and retained `bootstrap-draws.json`. Sample `normalized-results.json` separately normalizes only campaign identity while retaining substantive rows/costs/failures; cross-invocation equality passed in two fresh local executions. Generated sample results are local verification artifacts, not checked-in research evidence.
+Check each exit code before continuing. Bootstrap synchronizes the locked local
+environment, checks six sample/twelve dev fixtures and builds with locked tools
+without build isolation. An uncached install may download dependencies; this is
+separate from keyless sample execution. The core runner retains JUnit in a fresh
+`.agent-work/checks/<id>/`; evals retain `eval-summary.json` and copied artifacts.
+Read actual collected/passed/failed/skipped counts: zero collected is not a pass.
+The core Ruff invocation is scoped to its tests and check runner. For extracted-wheel
+public evals, invoke `evals/check_wheel.py --wheel <exact-built-wheel> --out
+<fresh-output>` using the same locked Python. Actual isolated installed-console
+execution remains a distinct distribution check. See [bootstrap details](docs/dependencies/BOOTSTRAP.md).
 
-To reproduce a sample report, use the exact study_id from its sealed schedule and fresh output directory:
+Saved-evidence report and clinic replay needs public evidence and diagnostic
+scores, not private gold:
 
 ```powershell
-uv run --project ".\agent-engineering-lab" m9 eval --study "<exact-study-id>" --bundle ".\agent-engineering-lab\runs\sample-a\run.json" --ledger ".\agent-engineering-lab\runs\sample-a\ledger.json" --verdicts ".\agent-engineering-lab\runs\sample-a\verdicts.json" --seal ".\agent-engineering-lab\runs\sample-a\sample-seal.json" --tasks ".\agent-engineering-lab\runs\sample-a\public-tasks.json" --out ".\agent-engineering-lab\runs\reproduced-a"
+$m9Sample = Join-Path $m9Evidence 'sample'
+$m9Study = (Get-Content -Raw -LiteralPath "$m9Sample\run.json" | ConvertFrom-Json).schedule[0].study_id
+& "$m9Project\.venv\Scripts\m9.exe" eval --study $m9Study --bundle "$m9Sample\run.json" --ledger "$m9Sample\ledger.json" --verdicts "$m9Sample\verdicts.json" --seal "$m9Sample\sample-seal.json" --tasks "$m9Sample\public-tasks.json" --draft-verdicts "$m9Sample\draft-verdicts.json" --public-checks "$m9Sample\public-checks.json" --out "$m9Evidence\replay"
 ```
 
-Analysis source retains every planned row, reports task-level paired uncertainty, counts all attributed attempts and common costs, and preserves zero-pass/unknown/infinite cost states. Focused local checks exercised full-row preservation, inference suppression for missing/hash/scorer failures, explicit zero-pass/infinite cost states, unknown-cost interval suppression and whole-task stratified draw membership. RV2 owns independent statistical reference and adversarial suites. A two-minute walkthrough should trace seal → independent B0/B1 draft/revision → separate verdict → ledger → failure/report, then compare normalized sample outputs. The timed rehearsal after integration and independent finished-product acceptance remain deferred.
+The sample writes seal/public tasks/source pins/provenance, run artifacts, a SQLite
+ledger with final JSON snapshot and transition JSONL, final and diagnostic draft
+verdicts, and reconstructed public checks. Reports contain `results.json`,
+`results.jsonl`, `results.md`, `failures.md`, `report.html`, exact
+`bootstrap-draws.json` and sample-only `normalized-results.json`. The separate
+clinic emits JSON/Markdown/HTML. Normalization changes only campaign provenance
+and derived hashes; fresh campaigns retain their raw identities. Two fresh local
+runs matched normalized results and draw indices. All planned rows and attempt
+costs remain visible; missing/invalid evidence suppresses inference. Zero passes
+has an undefined cost/pass estimate and explicit infinite bootstrap ratios.
 
-The sample failure clinic is separate from those primary results. Only after final submission, the source scores draft documents diagnostically through the same separate scorer and reconstructs public checks/feedback with explicit postsubmission provenance. It writes `draft-verdicts.json`, `public-checks.json` and `clinic/clinic.json`, `clinic.md`, `clinic.html`. Clinic code/path display lists are bounded with explicit truncation/path-omission markers; actual pass/fail and reconstructed feedback use the full validation diagnostics. Rescues, regressions, stable outcomes and public-green semantic failures are classifications of supplied simulated artifacts, including absent/missing/unscorable cases; categories are not promised or fabricated. Reconstructed feedback is not a captured request trace. Draft correctness never replaces the final verdict, changes a denominator, introduces another model call or creates a new estimate. To reproduce the clinic without private gold, add both saved `--draft-verdicts` and `--public-checks` paths to the evidence-only `eval` command. Local sample clinic generation and saved-evidence replay passed; diagnostic assembly preserved primary counts, costs and intervals. An unavailable scorer identity on an unscorable verdict is retained with suppressed inference, never accepted as a certified oracle.
+Mock execution reads no keys and makes no provider calls. Guarded CLI tests use
+an allowlisted child environment and selected network/credential-access traps;
+they are bounded regression checks, not an OS sandbox or universal egress/secret
+API guarantee. SQLite transition/restart tests do not prove host power-loss safety.
+No listener, leaderboard, generic harness UI, coding sandbox or model judge is included.
 
-`m9 run --mode live` always refuses in this phase, including with an approval argument. The preflight is a refusal checklist, not an implemented proof verifier. No provider SDK/transport or key lookup exists. A real study still requires 30 fresh independently held-out tasks, three repeats in both conditions, full immutable model/tokenizer/tariff/request-bound evidence, the `720b+q<=30` affordability proof, separate spend authorization, and outside-lineage scorer/statistical/product acceptance. Null or negative live findings are valid; a sample or incomplete campaign cannot satisfy that study.
+[API-contract task cards](docs/protocol/API-CONTRACT-TASK-CARDS.md) preserve the
+same task semantics and single feedback factor. Relevance, overlap boundary,
+factor and future provider candidate are resolved choices, not new approval
+questions. The [disabled future profile](docs/provider/FUTURE-LIVE-PROFILE.json)
+records the adopted OpenAI immutable candidate, temperature and USD3 dev / USD22
+acceptance / USD5 reserve allocations. This is not verified access, price or spend
+permission. `m9 run --mode live` still refuses, even with an approval argument;
+provider transport, key lookup and a live-proof verifier are not implemented.
+
+Before real research, independently author and review 30 fresh held-out tasks,
+custody/exposure/dependence and scorer/statistical evidence, then seal and execute
+the complete 30 × 3 × 2 = 180-run campaign. Recheck candidate access/current docs
+and the recorded pre-2027-01-14 sunset condition; any replacement needs approval
+before sealing. Prove exact tokenizer eligibility and full all-billable-dimension
+bounds: `720b+q<=22` for acceptance and `720b+q<=30` overall. Reserve release and
+actual live/key/spend authority are separate decisions. Null/negative findings
+are valid; a sample or incomplete campaign is not completed research. Independent
+product/research acceptance and manual publication remain separate gates.
