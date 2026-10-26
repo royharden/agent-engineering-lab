@@ -10,6 +10,17 @@ The runner installs nothing, uses a fresh
 `.agent-work/checks/<id>/` directory and retains its JUnit results and artifacts.
 Do not reuse a pytest `--basetemp`: pytest removes an existing directory.
 
+From the OUTER shell, after the reviewed packaging and test commits are integrated:
+
+```powershell
+$project = (Resolve-Path '.\agent-engineering-lab').Path
+& (Join-Path $project 'scripts\bootstrap.ps1')
+& (Join-Path $project '.venv\Scripts\python.exe') (Join-Path $project 'scripts\check.py')
+```
+
+For an INT-assigned worktree, set `$project` to that exact absolute checkout path
+instead. Keep the shell in OUTER; the runner records its fresh evidence directory.
+
 The suite covers strict JSON, exact types and public schema rejection, feedback
 bounds, public-only requests, two-call isolation, pre-dispatch accounting order,
 budget/no-retry stops, sealed membership/counterbalance, permanently closed live
