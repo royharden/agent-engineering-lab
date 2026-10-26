@@ -18,6 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 # added; neither the checkout root nor its src directory is an import fallback.
 CHILD_SCRIPT = """
 import importlib
+import importlib.machinery
+import importlib.util
 import json
 from pathlib import Path
 import sys
@@ -29,11 +31,32 @@ from evals.run import WHEEL_REQUIRED_TESTS, run_suite
 
 provenance = {}
 provenance_errors = []
+# PathFinder searches only the extraction, bypassing ambient editable finders.
+# Validate both packages before executing either; a missing wheel package must
+# never execute an installed checkout as a fallback, even in a project venv.
+specs = {}
 for name in ("m9", "scorer"):
     try:
-        module = importlib.import_module(name)
+        spec = importlib.machinery.PathFinder.find_spec(name, [str(installed)])
+        if spec is None:
+            raise ModuleNotFoundError(f"{name} is absent from extracted wheel")
+        expected = (installed / name / "__init__.py").resolve(strict=True)
+        if Path(spec.origin).resolve(strict=True) != expected:
+            raise ValueError(f"{name} is not a regular extracted wheel package")
+        specs[name] = spec
+    except Exception as exc:
+        provenance_errors.append(f"{name}: {type(exc).__name__}: {exc}")
+for name, spec in specs.items():
+    try:
+        if provenance_errors:
+            break
+        module = sys.modules.get(name)
+        if module is None:
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[name] = module
+            spec.loader.exec_module(module)
         origin = Path(module.__file__).resolve(strict=True)
-        if not origin.is_relative_to(installed.resolve()):
+        if origin != (installed / name / "__init__.py").resolve(strict=True):
             raise ValueError(f"{name} resolved outside extracted wheel: {origin}")
         provenance[name] = str(origin)
     except Exception as exc:
