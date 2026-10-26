@@ -1,13 +1,13 @@
 [build-system]
-requires = ["hatchling>=1.26,<2"]
+requires = ["hatchling==1.27.0"]
 build-backend = "hatchling.build"
 
 [project]
 name = "m9-agent-engineering-lab"
 version = "0.1.0"
 description = "Source-only bounded validation feedback study; runtime unverified"
-requires-python = ">=3.12"
-dependencies = ["pydantic>=2.10,<3"]
+requires-python = "==3.12.13"
+dependencies = ["pydantic==2.12.5"]
 
 [project.scripts]
 m9 = "m9.cli:main"
@@ -22,3 +22,11 @@ exclude = ["**/*.bak-*", "**/__pycache__/**"]
 "fixtures/sample/public.json" = "fixtures/sample/public.json"
 "fixtures/sample/private.json" = "fixtures/sample/private.json"
 "fixtures/trajectories/sample-responses.json" = "fixtures/trajectories/sample-responses.json"
+
+[dependency-groups]
+dev = [
+    "pytest==8.3.5",
+    "ruff==0.14.10",
+    "build==1.2.2.post1",
+    "hatchling==1.27.0",
+]
