@@ -1,19 +1,52 @@
-# Deferred validation
+# Validation status and remaining gates
 
-NORMAL mode is active for keyless sample/dev validation. D9 locally verified a Python 3.12.13 editable installation, two sample executions, normalized-result/draw reproducibility and saved-evidence replay of seven report and three clinic files. Nine focused analysis/clinic checks passed, including retention and inference suppression for unavailable unscorable scorer identity. These author-run observations do not establish independent suites, combined-tree security/statistical/product acceptance or live research. INT owns team-wide disposition; the historical construction notes below remain a record of earlier deferrals.
+Checkpoint 2026-10-26: NORMAL-mode keyless engineering validation has run. No
+install/build prohibition applies to the authorized local validation phase. The
+2026-10-24 source-only notes retained below describe history, not current status.
+This checkpoint does not announce final INT acceptance or a completed live study.
 
-| What / why deferred | Exact later validation |
+| Current engineering evidence | Attribution and exact scope | Remaining boundary |
+|---|---|---|
+| Canonical environment, editable imports/fixtures, sdist/wheel | D6 `b3b1aa7` scoped independently approved; INT locked bootstrap/build passed | Final committed-tree rerun after eval integration is next; do not reinstall from historical test requirements |
+| Core wire/runner/seal/CLI/distribution checks | INT `f23d4af`: 62 pytest cases + scoped Ruff passed, including detached wheel | Guarded network/credential checks cover named Python access points, not an OS sandbox |
+| Installed console sample and replay | INT isolated installed-wheel `m9.exe`: 36 rows/72 attempts/36 verdicts; ten report/clinic files byte-identical | Separate from extracted-wheel eval tests; no whole-product acceptance inferred |
+| Scorer/consumer joins | D8 `9e72baf` + D9 `eac5ba0` independent HIGH seam PASS | Unavailable/unscorable evidence suppresses inference; strict artifact binding remains required |
+| Public dev/sample statistical, ledger, report and provenance evals | RV2 `8f26c50` against `f23d4af`; RV1 XHIGH APPROVE: 33 source + 2 wheel cases in each of dependency-only and canonical editable environments | Original 28 retained, five controls added. This validates bounded public cases, not held-out gold/custody or research statistics on a fresh corpus |
+| Fresh sample identity, normalization and clinic | D9 local fresh runs matched normalized results/exact draws; canonical-lock replay and original primary counts/costs/intervals matched | Simulation only; final scored output alone determines primary success |
+| Timed terminal walkthrough | D9 35.812-second agent-run rehearsal on `f23d4af`, ten replay comparisons reconciled by INT | Setup excluded; human pacing/browser rendering/manual visual QA not performed |
+| Docker | Older colocated diagnostic: 28 cases passed on prior eval bytes | Corrected final batch, complete evidence transfer and exact committed composition remain pending at this checkpoint |
+
+Use the explicit OUTER-shell [README commands](../README.md) for the canonical
+`uv.lock`/PowerShell bootstrap, core checker, public eval runner and fresh sample/
+replay paths. See [setup](dependencies/BOOTSTRAP.md) and [limits](LIMITATIONS.md).
+Read reporter counts and exact target/provenance rather than infer acceptance from
+an exit code. Do not repeat unchanged runtime work for this documentation update.
+
+| Genuine remaining gate | Required evidence or authority |
 |---|---|
-| Dependencies/lock; no installs/builds allowed | After Dirty Mode closes, install approved Python3.12/uv dependencies, generate and review uv.lock, then perform packaging/type/lint checks. |
-| Keyless journey/no-key/no-network | With fake credential traps and denied egress, run `uv run python scripts/demo.py --mode sample`; inspect B0 withheld/B1 bounded feedback, draft and final artifacts, scorer joins, attempts and explicit SAMPLE labels; reproduce twice and compare normalized hashes. |
-| Parser/scorer semantics | Run independent positive/negative/adversarial probes for duplicate keys, nonfinite/floats, depth/size, Boolean vs integer, order, preservation, extra keys and valid alternatives; independently certify gold before live use. |
-| Ledger execution/crashes | Run cap/conservation, durable start/restart ambiguity, unknown liability, idempotent/conflicting settle, bound breach, retry/ID reset and JSONL rebuild checks on isolated temporary SQLite stores. |
-| Statistical/report correctness | Local sample/draw/replay and focused suppression/zero-pass/infinite/unknown checks pass. Independently run hand-computable paired vectors and correlated-family cases; verify 10,000 whole-task stratified draws, empirical inverse-CDF/infinite quantiles, full missing rows, no primary inference on incomplete studies, all-attempt cost and common allocation, mixed-mode rejection and escaped HTML. |
-| Independent custody / human evidence | Freeze dev policy first, appoint separate steward and outside-lineage reviewer, author fresh 30 held-out tasks (10/stratum), document exposure/dependence audit, hand-worked gold and catchability; obtain independent scorer/statistical acceptance and split seals. No current sample is held-out evidence. |
-| Live adapter/tokenizer/budget | Roy separately chooses provider, immutable revision, controls, tokenizer, tariff and secrets custodian; implement/review one approved direct adapter, disable hidden retries, prove all serialized request/output/feedback/gold bounds and `720b+q<=30`; bind exact spend receipt before dispatch. |
-| Real study and research acceptance | Only after paid preflight approval, execute frozen 180 policy runs/360 planned generation calls plus permitted bounded retries; preserve every scheduled row, billed attempt and unresolved liability; rerun `uv run python scripts/eval.py --study <hash> --ledger <path> --verdicts <path>` independently. |
-| Two-minute demo / final product acceptance | Local sample/report/clinic execution passes; timed walkthrough remains after integration. Rehearse timed normal/rescue/regression/failure/cost walkthrough; obtain separate nonauthoring outside-lineage finished-product/research acceptance. DL child static review is construction evidence only. |
-| Publication | Await manual Roy decision; no remote, push or deploy now. |
+| Final keyless product checkpoint | INT final committed-tree core/eval/wheel rerun, corrected Docker evidence, independent docs disposition and explicit acceptance. No current final acceptance claim |
+| Human/visual demonstration | Actual human presenter pacing and browser/manual visual QA, if required; agent terminal timing supplies neither |
+| Fresh research corpus | Freeze dev policy first; independent steward authors 30 fresh tasks, ten per stratum, with separate custody/exposure/dependence review, hand-worked scorer validity/catchability and independent statistical review before seal |
+| Live readiness | Disabled provider/key phase remains closed. Verify adopted immutable candidate access/current docs/sunset, exact tokenizer and every request/output/feedback/gold eligibility bound. No key requests before explicit live start |
+| Budget and spend | Preserve USD3 dev / USD22 acceptance / USD5 reserve. Prove `720b+q<=22` acceptance and `720b+q<=30` overall across all billable dimensions. Reserve release, actual live start and spend need separate authority; no tariff or access proof is inferred |
+| Real campaign and research acceptance | Complete sealed 30 × 3 × 2 = 180-run design with all attempts, failures, liabilities and immutable model evidence; independent scoring, statistics and outside-lineage product/research acceptance. No replacement/dropped pairs or partial-as-complete claim |
+| Publication | Separate manual authorization; no push, release or deployment is established here |
+
+Relevance, Benchmark Lab overlap boundary, matched feedback factor and future
+provider candidate were resolved on 2026-10-24. They are not reopened. The disabled
+profile records OpenAI `gpt-4.1-mini-2025-04-14`, temperature 0 and the condition to
+complete before 2027-01-14 after access/current-documentation recheck; otherwise
+approve a compatible immutable replacement before sealing. This is adopted
+metadata, not a current availability claim. No silent substitution or local model
+replacement is allowed. No real devices, credentials or paid calls are used.
+
+## Historical source-only deferrals — 2026-10-24
+
+The following notes are preserved from the construction closeout. Statements such
+as "has not run", "later activation" and "Dirty Mode" refer to that dated phase.
+They do not override the NORMAL-mode evidence and remaining gates above. Passing
+current public regression cases does not imply every historical adversarial idea
+or real-campaign gate has been independently completed.
 
 W1 source handoff adds a specific later probe: run the authored revision-input-budget fixture under its simulated byte counter and verify input_budget_exceeded, retained full planned rows and no revise dispatch. Spy B0/B1 independent draft contexts and feedback isolation; verify injected W5 sealed schedule and W2 final snapshot attempts join W3 final-only verdicts. Default mock preserves input; scripted repairs/regressions are authored examples, never measured outcomes. W1 AST/JSON checks and child static PASS are attributed to DL1, not rerun by INT.
 

@@ -1,14 +1,21 @@
 # Analysis and report limitations
 
-NORMAL-mode local keyless validation has begun. Python 3.12.13 editable installation,
-two full sample executions and saved-evidence replay passed. Seven report files and
-three clinic files replayed byte for byte; fresh runs matched normalized results and
-10,000 draw indices while preserving distinct raw campaign identities. Nine focused
-validation groups exercised scorer-unavailable suppression, malformed identities,
-missing/hash/scorer joins, zero-pass/infinite/unknown cost states and stratum membership.
-These are author-run checks, not independent statistical or security acceptance.
-SAMPLE / SIMULATED output is illustrative engineering material,
-never measured research, independent oracle certification or live-model proof.
+Engineering checkpoint, 2026-10-26: NORMAL-mode keyless execution has run.
+D6 packaging `b3b1aa7` was independently scoped approved; INT canonical locked
+bootstrap/build and product/test `f23d4af` core 62 pytest cases plus scoped Ruff
+passed. INT's isolated installed-wheel console sample produced 36 rows, 72
+attempts and 36 verdicts; seven report and three clinic replay files matched byte
+for byte. D8 `9e72baf`/D9 `eac5ba0` joined artifact-binding seam passed independent
+HIGH review. RV2 eval `8f26c50` against `f23d4af` passed independent RV1 XHIGH review:
+33 source and two extracted-wheel cases in both dependency-only and canonical
+editable environments, retaining the original 28 and adding five controls.
+
+These are scoped engineering checks. Final committed-tree rerun after eval
+integration, corrected Docker batch and INT acceptance remain pending at this
+checkpoint. An older 28-case Docker diagnostic cannot approve changed eval bytes.
+No sample supplies independent held-out oracle certification, research inference
+or a measured model effect. Local author checks and reviewer checks remain
+attributed separately in [validation status](DEFERRED-VALIDATION.md).
 
 The sample design has six tasks, two per stratum, with three repeats for each of
 B0 and B1 (36 policy runs). The proposed live design has thirty distinct tasks,
@@ -41,30 +48,33 @@ Unknown or unpriced amounts retain bounds and suppress definitive cost efficienc
 intervals. CPU/labor is unpriced, with no invented monetary valuation or hours.
 Pending reservations are separately disclosed holds, not observed spend.
 
-Reports project only bounded metadata, safe codes and row identities; no private
-gold or raw model documents. Static HTML escapes dynamic text and has no remote
+Primary reports project bounded metadata, safe codes and row identities, without
+private gold or raw model documents. The separate sample clinic displays bounded
+synthetic draft/final text as inert data, never as executable content. Static HTML escapes dynamic text and has no remote
 assets or scripts. Markdown neutralizes dynamic punctuation. Fixed output names
 are created exclusively under a checked local directory, rejecting overwrite and
 symlink/junction paths. Writers must be serialized; hostile concurrent filesystem
-replacement and partially written bundles require later validation/operator care.
+replacement is outside this local boundary; preserve partially written bundles
+for operator inspection.
 Generated output is not an accounting authority or an independent acceptance record.
 
 Each sample invocation has a fresh campaign identity; reopening a fresh database
 does not reset an existing campaign's monetary authority. Full results.json retains
 the original campaign IDs, input hashes and raw result_hash; CLI provenance.json
 retains invocation identity and task/script hashes. A seventh sample-only file,
-normalized-results.json, permits later comparison of two keyless invocations. Rule
+normalized-results.json, supports comparison of two keyless invocations. Rule
 sample-campaign-v1 changes only campaign_id in copied attempts/non_model_costs to
 sample-campaign and recomputes those projection hashes and the normalized result_hash.
 It preserves all rows, amounts, unknowns, statuses, task/artifact/scorer/model identity,
 seeds, draws and failures. Raw results are not mutated. Unknown normalization schema
 extensions refuse instead of silently carrying unsupported provenance hashes.
-Live results are never normalized. The two-run local comparison passed; independent
-substantive mutation checks remain required.
+Live results are never normalized. D9 two-run comparisons passed, and the exact
+public eval candidate received independent review; neither establishes validity
+for arbitrary new input populations or changed code.
 
 The optional failure clinic is sample-only and assembled after policy submission.
-INT supplies independent diagnostic draft/final verdicts and reconstructed public
-checks; the report layer contains no scorer, gold, validator semantics or model
+The integration supplies separate diagnostic draft/final verdicts and reconstructed
+public checks; the report layer contains no scorer, gold, validator semantics or model
 calls. B0 displays withheld feedback. B1 feedback is explicitly labeled
 postsubmission_reconstruction, never captured request evidence. Authored intended
 labels may be absent; observed rescue/regression/stability/public-green-semantic-red
@@ -77,24 +87,44 @@ intervals without mutation, new allocations, extra intervals or best-of-two scor
 Diagnostic draft scores never enter primary metrics or policy requests. Separate
 clinic_hash identifies diagnostic assembly, not research validity/custody.
 
-Independent clinic validation remains required: all36 planned-row joins, each transition and
-zero-category case, missing/admin/unscorable and absent-vs-empty artifact branches,
-wrong-stage/hash/scorer/mode/orphan/duplicate rejection, public checks and B0/B1
-provenance, raw metadata/gold leakage and injection/path/symlink/overwrite probes,
-all-attempt and original cost-reference conservation, unchanged final denominators
-and paired uncertainty, same-input determinism, source packaging/CLI integration
-and an actual staged walkthrough after Dirty Mode closes. Sample clinic and diagnostic scorer execution now pass locally; the remaining
-adversarial cases require independent reviewer coverage.
+Current public regression and seam checks cover bounded artifact/scorer/mode
+joins, unscorable identity handling, failure suppression, costs/intervals and
+report safety; see the exact reviewed scopes above. New inputs or code require
+appropriate new checks. No hash or test count certifies the private semantics of
+a future held-out corpus. A shape-valid result is not an approval receipt.
 
-Remaining through INT/RV2: lock/type/wheel/combined-tree integration; hand-worked statistical
-reference arrays, correlated-family and deliberately unpaired/repeat-resampling
-fixtures; deterministic complete sample JSON and draws; missing/duplicate/orphan/
-hash/scorer/model/mode cases; all-attempt and common-charge accounting with retries,
-zero-pass/infinite/unknown/unpriced/Decimal-boundary probes; artifact-absence joins;
-HTML/Markdown injection and path/symlink safety; six raw report files, sample-only
-normalized-results identity under changed campaign IDs and substantive script/output
-changes, live normalization exclusion, and CLI integration;
-full live corpus custody/scorer/dependence review and immutable provider/model/
-tokenizer/tariff/cap proofs; actual live campaign, independent acceptance, human
-two-minute rehearsal and separate manual publication decision. These remain independent acceptance obligations; the local author checks above
-do not replace them. Saved-evidence CLI replay passed locally; INT owns its wiring.
+Guarded CLI tests use an allowlisted subprocess environment and traps for selected
+Python network connect/bind/DNS, sensitive-file opens and API-key access paths.
+Positive/negative controls exercise those traps. They do not constitute an OS
+sandbox or cover every possible network or credential API. Mock execution reads
+no keys and makes no provider call. Setup may download locked dependencies on an
+uncached machine; sample execution does not need provider access. Synthetic
+fixtures contain no real customer/device inputs. SQLite accounting/restart probes
+exercise software transitions, not sudden power loss, host restart durability or
+protection against arbitrary storage corruption. Docker isolation evidence is
+separate; the corrected batch is not yet claimed complete here.
+
+D9's agent-run terminal rehearsal on `f23d4af` took 35.812 seconds from genuine
+start through saved-evidence replay/comparison, excluding setup. It inspected the
+SAMPLE label, seal, B0 withheld/B1 reconstructed bounded feedback, actual staged
+rescue/regression/public-green semantic failure, final-only verdicts, 72 attempts,
+zero/undefined/infinite cost views and illustrative paired uncertainty. Ten files
+reproduced byte for byte. INT reconciled its artifacts; this was not a second
+rehearsal, human delivery measurement, browser rendering or manual visual QA.
+
+Still required for real research: fresh independent 30-task held-out custody,
+exposure/dependence/scorer/statistical review before sealing; the complete
+30 × 3 × 2 = 180-run campaign; immutable provider/access/tokenizer/tariff and full
+all-billable-dimension proofs; and outside-lineage product/research acceptance.
+Relevance/overlap/factor and the future provider candidate are resolved choices.
+The disabled profile retains USD3/22/5 allocations, `720b+q<=22` acceptance and
+`720b+q<=30` overall bounds, separate reserve release, access/current-docs and the
+pre-2027-01-14 sunset recheck. Adoption is not verified access, affordability or
+live/key/spend permission. Live transport and proof verification remain disabled;
+no key is requested before explicit live start. Separate manual publication and
+actual final INT acceptance remain outside these engineering observations.
+
+Historical source-only limitations dated 2026-10-24 are retained in
+[the construction record](DEFERRED-VALIDATION.md#historical-source-only-deferrals--2026-10-24).
+Their no-runtime statements describe that phase, not the current engineering
+checkpoint. No generated evidence or agent transcripts belong in product Git.
