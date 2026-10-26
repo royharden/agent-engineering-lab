@@ -154,7 +154,7 @@ def render_report(bundle: dict, output_dir: str | Path) -> dict[str, str]:
             'base-uri &#39;none&#39;; form-action &#39;none&#39;; frame-src &#39;none&#39;">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>M9 static analysis</title></head><body><h1>M9 static analysis</h1>'
-            '<p>Source construction; runtime and independent acceptance unverified.</p>'
+            '<p>Independent product and research acceptance are not established by this report.</p>'
             '<p><a href="results.json">JSON</a> | <a href="results.jsonl">JSONL</a> | '
             '<a href="results.md">Markdown</a> | <a href="failures.md">Failures</a> | '
             '<a href="bootstrap-draws.json">Exact draws</a></p>' + normalized_link + body + '</body></html>\n')

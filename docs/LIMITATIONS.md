@@ -1,9 +1,13 @@
 # Analysis and report limitations
 
-This is source construction in Dirty Mode. No application, sample evaluation,
-bootstrap, database, tests, builds or report generation has been executed for W4.
-Static review cannot establish statistical correctness, research validity or
-runtime safety. SAMPLE / SIMULATED output is illustrative engineering material,
+NORMAL-mode local keyless validation has begun. Python 3.12.13 editable installation,
+two full sample executions and saved-evidence replay passed. Seven report files and
+three clinic files replayed byte for byte; fresh runs matched normalized results and
+10,000 draw indices while preserving distinct raw campaign identities. Nine focused
+validation groups exercised scorer-unavailable suppression, malformed identities,
+missing/hash/scorer joins, zero-pass/infinite/unknown cost states and stratum membership.
+These are author-run checks, not independent statistical or security acceptance.
+SAMPLE / SIMULATED output is illustrative engineering material,
 never measured research, independent oracle certification or live-model proof.
 
 The sample design has six tasks, two per stratum, with three repeats for each of
@@ -55,7 +59,8 @@ sample-campaign and recomputes those projection hashes and the normalized result
 It preserves all rows, amounts, unknowns, statuses, task/artifact/scorer/model identity,
 seeds, draws and failures. Raw results are not mutated. Unknown normalization schema
 extensions refuse instead of silently carrying unsupported provenance hashes.
-Live results are never normalized. No two-run runtime comparison has been performed.
+Live results are never normalized. The two-run local comparison passed; independent
+substantive mutation checks remain required.
 
 The optional failure clinic is sample-only and assembled after policy submission.
 INT supplies independent diagnostic draft/final verdicts and reconstructed public
@@ -72,16 +77,16 @@ intervals without mutation, new allocations, extra intervals or best-of-two scor
 Diagnostic draft scores never enter primary metrics or policy requests. Separate
 clinic_hash identifies diagnostic assembly, not research validity/custody.
 
-Clinic runtime validation is deferred: all36 planned-row joins, each transition and
+Independent clinic validation remains required: all36 planned-row joins, each transition and
 zero-category case, missing/admin/unscorable and absent-vs-empty artifact branches,
 wrong-stage/hash/scorer/mode/orphan/duplicate rejection, public checks and B0/B1
 provenance, raw metadata/gold leakage and injection/path/symlink/overwrite probes,
 all-attempt and original cost-reference conservation, unchanged final denominators
 and paired uncertainty, same-input determinism, source packaging/CLI integration
-and an actual staged walkthrough after Dirty Mode closes. No clinic output or
-diagnostic scorer execution has occurred in source construction.
+and an actual staged walkthrough after Dirty Mode closes. Sample clinic and diagnostic scorer execution now pass locally; the remaining
+adversarial cases require independent reviewer coverage.
 
-Deferred through INT: install/lock/type/runtime integration; hand-worked statistical
+Remaining through INT/RV2: lock/type/wheel/combined-tree integration; hand-worked statistical
 reference arrays, correlated-family and deliberately unpaired/repeat-resampling
 fixtures; deterministic complete sample JSON and draws; missing/duplicate/orphan/
 hash/scorer/model/mode cases; all-attempt and common-charge accounting with retries,
@@ -91,5 +96,5 @@ normalized-results identity under changed campaign IDs and substantive script/ou
 changes, live normalization exclusion, and CLI integration;
 full live corpus custody/scorer/dependence review and immutable provider/model/
 tokenizer/tariff/cap proofs; actual live campaign, independent acceptance, human
-two-minute rehearsal and separate manual publication decision. These are pending,
-not passed checks. The current CLI command shape is owned by INT and unverified.
+two-minute rehearsal and separate manual publication decision. These remain independent acceptance obligations; the local author checks above
+do not replace them. Saved-evidence CLI replay passed locally; INT owns its wiring.
