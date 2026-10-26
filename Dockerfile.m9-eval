@@ -1,7 +1,7 @@
 FROM python:3.12.13-slim@sha256:229a2c5bfa27522db7815ea81f9bed70af17ccb9de9fc7ad142b1877b5830d36
 LABEL agentports.project="m9" agentports.instance="r03-rv2-eval" agentports.owner="0038"
 WORKDIR /app
-RUN pip install --no-cache-dir pydantic==2.12.3 pydantic-core==2.41.4 annotated-types==0.8.0 typing-extensions==4.16.0 typing-inspection==0.4.4
+RUN pip install --no-cache-dir pydantic==2.12.5 pydantic-core==2.41.5 annotated-types==0.8.0 typing-extensions==4.16.0 typing-inspection==0.4.4
 # Explicit source lists keep credentials, Git state and agent work out of the image.
 COPY src/m9/ src/m9/
 COPY scorer/ scorer/

@@ -1,11 +1,9 @@
 """Keyless sample, SQLite persistence, sealed replay and diagnostic isolation."""
 from contextlib import redirect_stdout, redirect_stderr
 from copy import deepcopy
-import builtins
 import io
 import json
 from pathlib import Path
-import socket
 import sqlite3
 import tempfile
 import unittest

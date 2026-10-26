@@ -30,6 +30,8 @@ def main():
     summary = dict(mode="sample", label="SAMPLE / SIMULATED — not measured research",
         tests_run=result.testsRun, failures=len(result.failures), errors=len(result.errors),
         skipped=len(result.skipped), passed=result.wasSuccessful(),
+        failure_details=[dict(test=test.id(), traceback=detail) for test, detail in result.failures],
+        error_details=[dict(test=test.id(), traceback=detail) for test, detail in result.errors],
         hidden_evals="not_run: forbidden", paid_models="not_run: no spend authority",
         python=sys.version, product_root=str(product))
     (output / "eval-summary.json").write_text(json.dumps(summary, indent=2)+"\n", encoding="utf-8")
