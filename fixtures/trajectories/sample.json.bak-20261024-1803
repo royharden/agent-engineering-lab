@@ -1,0 +1,16 @@
+{
+  "label": "SAMPLE / SIMULATED — not measured research",
+  "provenance": "Authored inert trajectory examples; never execution evidence or held-out tasks. Map a selected example to an actual sealed run_id when configuring MockAdapter.",
+  "examples": [
+    {"name": "repair", "draft": "{", "revise": "{\"count\":2}"},
+    {"name": "regression", "draft": "{\"count\":2}", "revise": "{\"count\":1}"},
+    {"name": "public_green_semantic_uncertainty", "draft": "{\"count\":1}", "revise": "{\"count\":1}"},
+    {"name": "bounded_malformed_repair", "draft": "not json", "revise": "{\"count\":2}"},
+    {"name": "unusable_first_draft", "draft": "", "revise": "unused"}
+  ],
+  "deferred_cases": [
+    "Oversize first draft: inject >4096 UTF-8 bytes and assert no second dispatch; no oversized raw artifact is retained.",
+    "Input budget: inject an explicit counting function that rejects the fully serialized revision envelope and assert no revise attempt.",
+    "Spy adapter/ledger: inspect independent first drafts, B0 withheld-only feedback, B1 bounded diagnostics, durable attempt joins and final-only scorer handoff after Dirty Mode closes."
+  ]
+}
